@@ -3,472 +3,1230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hoy Me Gusto</title>
-<meta name="description" content="Cosmética que me gusta, contada por lo bueno: lo que destacan quienes ya la usan.">
+<title>Hoy Me Gusto — Cosmética que me gusta</title>
+<meta name="description" content="Cosmética que me gusta, contada por lo bueno: lo que destacan quienes ya la usan. Compra en Amazon.">
 <style>
-body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 680px; margin: 0 auto; padding: 24px 16px 64px; color: #222; line-height: 1.55; }
-h1 { font-size: 2rem; margin-bottom: 0.2em; }
-.subtitle { color: #555; margin-top: 0; }
-h2 { font-size: 1.15rem; margin: 0.2em 0 0.4em; }
-.ficha { border-top: 1px solid #ddd; padding: 18px 0; }
-.brand { font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85rem; color: #666; }
-.type { color: #555; margin: 0.2em 0; }
-p { margin: 0.4em 0; }
+:root{--bg:#faf6f1;--ink:#241d1f;--muted:#6b5d60;--rose:#b3566e;--rose-d:#96445b;--card:#fff;--line:#eadfd8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--rose)}
+header.hero{background:linear-gradient(135deg,#f7e3e8,#fbeede 60%,#f6e7dd);padding:56px 20px 40px;text-align:center}
+header.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.2rem,6vw,3.4rem);margin:0 0 8px;letter-spacing:.01em}
+header.hero p.sub{font-size:1.15rem;color:var(--muted);max-width:560px;margin:0 auto 20px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer}
+.btn.buy{background:var(--rose);color:#fff}
+.btn.buy:hover{background:var(--rose-d)}
+.btn.ghost{background:#fff;color:var(--rose);border-color:var(--rose)}
+.btn.ig{background:#241d1f;color:#fff}
+.toolbar{position:sticky;top:0;z-index:10;background:rgba(250,246,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.toolbar input[type=search]{padding:10px 14px;border:1px solid var(--line);border-radius:999px;font-size:1rem;min-width:min(320px,80vw);background:#fff}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+main{max-width:1180px;margin:0 auto;padding:8px 20px 64px}
+h2.sec{font-family:Georgia,serif;font-size:1.6rem;margin:36px 0 6px}
+p.sec-sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(60,30,40,.06)}
+.card.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(220px,340px) 1fr}
+@media(max-width:640px){.card.featured{grid-template-columns:1fr}}
+.media{position:relative;background:#f3e9e4;display:flex;align-items:center;justify-content:center;min-height:260px}
+.card.featured .media{min-height:320px}
+.media img{width:100%;height:100%;object-fit:contain;max-height:340px;padding:18px;background:#fff}
+.card.featured .media img{max-height:420px}
+.ph{width:100%;height:100%;min-height:260px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3dfe4,#efe3d8)}
+.ph span{font-family:Georgia,serif;font-size:5rem;color:var(--rose);opacity:.55}
+.badge{position:absolute;top:12px;left:12px;background:var(--rose);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;z-index:2}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body p{margin:0}
+.brand{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.brand .cat{float:right;font-weight:600;color:var(--rose);text-transform:none;letter-spacing:0}
+.body h3{font-family:Georgia,serif;font-size:1.2rem;margin:0;line-height:1.3}
+.type{color:var(--muted);font-size:.92rem}
+.hook{font-style:italic;color:var(--rose-d)}
+.use{font-size:.95rem}
+details.cap{border-top:1px dashed var(--line);padding-top:8px;font-size:.92rem;color:#4a3f42}
+details.cap summary{cursor:pointer;font-weight:600;color:var(--rose)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+footer{border-top:1px solid var(--line);padding:28px 20px 40px;text-align:center;color:var(--muted);font-size:.9rem}
+footer p{max-width:640px;margin:8px auto}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px 0}
 </style>
 </head>
 <body>
+<header class="hero">
 <h1>Hoy Me Gusto</h1>
-<p class="subtitle">Cosmética que me gusta, contada por lo bueno: lo que destacan quienes ya la usan.</p>
-<h2>Todo lo publicado</h2>
-<article class="ficha" id="centellian24-madeca-crema-time-reverse">
-  <p class="brand">Centellian24</p>
-  <h2>Madeca Cream Time Reverse · 50 ml</h2>
-<p class="type">crema facial</p>  <p><strong>Lo que gusta</strong> Hidrata, deja la piel suave y confortable, se absorbe bien y no deja sensación grasa. Una cantidad mínima en el rostro, extendida hasta que se absorbe.</p>
-</article>
-
-<article class="ficha" id="nyx-buttermelt-blush">
-  <p class="brand">NYX</p>
-  <h2>Buttermelt Blush</h2>
-<p class="type">colorete</p>  <p><strong>Lo que gusta</strong> Pigmenta muchísimo, se difumina bien y deja un acabado aterciopelado. Poquísima cantidad en el pómulo y difuminar.</p>
-</article>
-
-<article class="ficha" id="skin1004-madagascar-centella-juego-viaje">
-  <p class="brand">SKIN1004</p>
-  <h2>Madagascar Centella · Juego viaje</h2>
-<p class="type">juego de viaje</p>  <p><strong>Lo que gusta</strong> Limpia con suavidad e hidrata; práctico para probar la rutina o llevar de viaje. Los pasos del kit en formato mini, directo al neceser.</p>
-</article>
-
-<article class="ficha" id="nuxe-super-serum-10">
-  <p class="brand">Nuxe</p>
-  <h2>SUPER SERUM 10</h2>
-<p class="type">sérum facial · 30 ml</p>  <p><strong>Lo que gusta</strong> Encaja en la rutina diaria y deja la piel muy bien junto a la crema hidratante. Unas gotas a toquecitos, antes de la crema.</p>
-</article>
-
-<article class="ficha" id="yepoda-the-calm-balm">
-  <p class="brand">Yepoda</p>
-  <h2>The Calm Balm</h2>
-<p class="type">bálsamo desmaquillante · 80 g</p>  <p><strong>Lo que gusta</strong> Es muy suave y limpia en profundidad; deja la piel bien, también en piel sensible. Masaje en seco y luego un poco de agua.</p>
-</article>
-
-<article class="ficha" id="kerastase-elixir-ultime-huile-originale">
-  <p class="brand">Kérastase</p>
-  <h2>Elixir Ultime Huile Originale</h2>
-<p class="type">aceite capilar</p>  <p><strong>Lo que gusta</strong> Deja el pelo suave, brillante y sedoso; con poca cantidad se nota el acabado. Una o dos gotas de medios a puntas, con el pelo seco.</p>
-</article>
-
-<article class="ficha" id="moroccanoil-tratamiento-aceite-capilar">
-  <p class="brand">Moroccanoil</p>
-  <h2>Tratamiento Aceite Capilar</h2>
-<p class="type">aceite capilar</p>  <p><strong>Lo que gusta</strong> Deja el pelo muy suave y sedoso, sin encrespamiento, con brillo y fácil de desenredar, y huele genial. Unas gotas en el pelo secado con toalla, de medios a puntas.</p>
-</article>
-
-<article class="ficha" id="banila-co-clean-it-zero-original">
-  <p class="brand">BANILA CO</p>
-  <h2>Clean It Zero Original</h2>
-<p class="type">bálsamo limpiador · 180 ml</p>  <p><strong>Lo que gusta</strong> Se lleva el maquillaje y los restos de todo el día, es suave con la piel y deja la cara muy suave. Una pizca con la espátula, masaje en seco, un poco de agua y aclarar.</p>
-</article>
-
-<article class="ficha" id="clinique-almost-lipstick-black-honey">
-  <p class="brand">Clinique</p>
-  <h2>Almost Lipstick Black Honey</h2>
-<p class="type">lápiz labial Almost · Black Honey</p>  <p><strong>Lo que gusta</strong> Con una sola capa queda muy natural, como tu color de labios uno o dos tonos más, y deja los labios hidratados. Se aplica directo sobre los labios, una capa fina.</p>
-</article>
-
-<article class="ficha" id="tonymoly-wonder-ceramide-mochi-milky-toner">
-  <p class="brand">TONYMOLY</p>
-  <h2>Wonder Ceramide Mochi Milky Toner</h2>
-<p class="type">tónico lechoso con ceramidas · 500 ml</p>  <p><strong>Lo que gusta</strong> Hidrata muy bien, la textura es suave como la leche y deja la piel con un glow muy bonito. Se ponen unas gotas en un algodón, justo después de lavarse la cara.</p>
-</article>
-
-<article class="ficha" id="biodance-parches-de-ojos-con-peptidos-de-colageno">
-  <p class="brand">BIODANCE</p>
-  <h2>Parches de Ojos con Péptidos de Colágeno</h2>
-<p class="type">parches de gel para el contorno de ojos · 60 uds</p>  <p><strong>Lo que gusta</strong> Se adhieren muy bien a la piel y no se caen, dejan una hidratación increíble en la ojera y la textura es muy suave. Se coloca un parche de gel en el contorno de cada ojo.</p>
-</article>
-
-<article class="ficha" id="redken-acidic-bonding-concentrate">
-  <p class="brand">Redken</p>
-  <h2>Acidic Bonding Concentrate</h2>
-<p class="type">tratamiento sin aclarado · 150 ml</p>  <p><strong>Lo que gusta</strong> El pelo queda más suave, con mucho brillo, y huele de maravilla. Se aplica muy poquito en la palma, solo de medios a puntas, y no se aclara.</p>
-</article>
-
-<article class="ficha" id="medicube-capsule-cream-pdrn">
-  <p class="brand">medicube</p>
-  <h2>Capsule Cream PDRN</h2>
-<p class="type">crema facial en gel con cápsulas</p>  <p><strong>Lo que gusta</strong> Hidrata muchísimo, deja la cara súper iluminada y huele bien. El gel lleva cápsulas rosas con PDRN, fragmentos de ADN de salmón que la cosmética coreana usa por su efecto hidratante. Se revienta la cápsula, se mezcla con el gel entre los dedos y se aplica a toquecitos, a diario.</p>
-</article>
-
-<article class="ficha" id="l-oreal-paris-accord-parfait-serum-con-color">
-  <p class="brand">L&#x27;Oréal Paris</p>
-  <h2>Accord Parfait Sérum con Color</h2>
-<p class="type">sérum con color · 30 ml</p>  <p><strong>Lo que gusta</strong> Textura ligera, color muy natural y un acabado aterciopelado muy bonito: la piel queda preciosa. Lleva ácido hialurónico. Unas gotas con la pipeta del centro de la cara hacia fuera y se difumina con el dedo, un pincel o una esponja; solo o como base de maquillaje.</p>
-</article>
-
-<article class="ficha" id="beauty-of-joseon-dynasty-cream">
-  <p class="brand">Beauty of Joseon</p>
-  <h2>Dynasty Cream</h2>
-<p class="type">crema hidratante facial · 100 ml</p>  <p><strong>Lo que gusta</strong> Deja la piel hidratada y la textura es ligera y agradable. Lleva 2 % de niacinamida y 2 % de escualano, sin fragancia, y la marca la formula para todo tipo de piel, sobre todo normal y seca. Va después del sérum, muy poca cantidad a toquecitos en cara y cuello, mañana y noche.</p>
-</article>
-
-<article class="ficha" id="plantur-39-champu-cafeina-tonico">
-  <p class="brand">Plantur 39</p>
-  <h2>Champú Cafeína + Tónico</h2>
-<p class="type">champú y tónico capilar</p>  <p><strong>Lo que gusta</strong> El cabello con sensación de más fuerza y grosor, limpio y suelto, y el tónico no engrasa. El champú se deja actuar unos dos minutos antes de aclarar; el tónico va directo en la raíz, con un masaje suave y sin aclarar.</p>
-</article>
-
-<article class="ficha" id="torriden-dive-in-hyaluronic-acid-serum">
-  <p class="brand">Torriden</p>
-  <h2>DIVE-IN Hyaluronic Acid Serum</h2>
-<p class="type">sérum facial · 50 ml</p>  <p><strong>Lo que gusta</strong> Hidrata un montón, la textura es sedosa y se absorbe al momento, dejando la piel jugosa y con brillo natural. Va después de limpiar y del tónico, dos o tres gotas a toquecitos, y luego la crema.</p>
-</article>
-
-<article class="ficha" id="tymo-curlpro-rizador-automatico">
-  <p class="brand">TYMO</p>
-  <h2>CURLPRO rizador automático</h2>
-<p class="type">rizador automático · 25 mm</p>  <p><strong>Lo que gusta</strong> Es súper fácil de usar y deja unos rizos preciosos, con la melena hecha en unos 15 minutos. La onda queda bonita, es cómodo de manejar y el pelo queda con más brillo. Úsalo con protector térmico y lejos del agua.</p>
-</article>
-
-<article class="ficha" id="anua-heartleaf-77-soothing-toner">
-  <p class="brand">Anua</p>
-  <h2>Heartleaf 77% Soothing Toner</h2>
-<p class="type">tónico facial · 250 ml</p>  <p><strong>Lo que gusta</strong> Hidrata, la textura es muy ligera y deja la piel con sensación de calma. Con un 77 % de extracto de hoja de corazón y pH 5,5, la marca lo indica para piel sensible y mixta. Va después de limpiar y antes del sérum, a toquecitos o con algodón.</p>
-</article>
-
-<article class="ficha" id="beauty-of-joseon-relief-sun-rice-probiotics-spf50-2-x-50-ml">
-  <p class="brand">Beauty of Joseon</p>
-  <h2>Relief Sun Rice + Probiotics SPF50+ · 2 x 50 ml</h2>
-<p class="type">protector solar facial</p>  <p><strong>Lo que gusta</strong> Textura fluida y muy ligera que se absorbe rápido, sin residuo blanco y con la piel luminosa sin engrasar. Hace también de hidratante, no lleva perfume y el maquillaje se funde muy bien encima.</p>
-</article>
-
-<article class="ficha" id="nyx-ultimate-shadow-palette-40-utopia">
-  <p class="brand">NYX</p>
-  <h2>Ultimate Shadow Palette 40 Utopia</h2>
-<p class="type">paleta de sombras de ojos</p>  <p><strong>Lo que gusta</strong> 40 tonos cremosos y nada polvorientos, con mates y brillos que pigmentan bien y se difuminan genial. Los glitters son preciosos y hay variedad para cualquier look.</p>
-</article>
-
-<article class="ficha" id="martiderm-the-originals-proteos-hydra-plus-sp">
-  <p class="brand">MartiDerm</p>
-  <h2>The Originals Proteos Hydra Plus SP</h2>
-<p class="type">ampollas faciales</p>  <p><strong>Lo que gusta</strong> La piel se ve más hidratada y luminosa, con efecto buena cara y sin sensación grasa. Media ampolla cada vez, después de limpiar y antes de la crema.</p>
-</article>
-
-<article class="ficha" id="isdin-fusion-water-magic-repair-spf-50">
-  <p class="brand">ISDIN</p>
-  <h2>Fusion Water Magic Repair SPF 50</h2>
-<p class="type">protector solar facial</p>  <p><strong>Lo que gusta</strong> Textura ultraligera que se absorbe en segundos y no deja residuo graso. El acabado mate sedoso va genial antes del maquillaje, y es cómodo incluso cerca de los ojos.</p>
-</article>
-
-<article class="ficha" id="remescar-bolsas-y-ojeras">
-  <p class="brand">Remescar</p>
-  <h2>Bolsas y Ojeras</h2>
-<p class="type">contorno de ojos</p>  <p><strong>Lo que gusta</strong> Mejora la apariencia de bolsas y ojeras en minutos y el efecto dura varias horas. Basta una cantidad minúscula con toquecitos bajo el ojo, así que rinde muchísimo.</p>
-</article>
-
-<article class="ficha" id="remington-keratin-therapy-s8593">
-  <p class="brand">Remington</p>
-  <h2>Keratin Therapy S8593</h2>
-<p class="type">plancha de pelo</p>  <p><strong>Lo que gusta</strong> Se calienta en segundos y tiene sensor de protección. Deja el pelo liso y brillante sin tirones, y sirve tanto para alisar como para ondular.</p>
-</article>
-
-<article class="ficha" id="karseell-maca-care-system-mascarilla">
-  <p class="brand">Karseell</p>
-  <h2>Maca Care System Mascarilla</h2>
-<p class="type">mascarilla capilar</p>  <p><strong>Lo que gusta</strong> El pelo queda más suave y con brillo desde el primer aclarado, con menos encrespado y las puntas más selladas. Se desenreda mejor.</p>
-</article>
-
-<article class="ficha" id="freshly-hair-growth-density-treatment">
-  <p class="brand">Freshly</p>
-  <h2>Hair Growth &amp; Density Treatment</h2>
-<p class="type">sérum capilar de noche</p>  <p><strong>Lo que gusta</strong> Fórmula ligera que da sensación de más densidad sin engrasar la raíz. Se aplica por la noche y por la mañana no se nota: el pelo queda suelto y suave.</p>
-</article>
-
-<article class="ficha" id="k18-leave-in-molecular-repair-hair-mask">
-  <p class="brand">K18</p>
-  <h2>Leave-In Molecular Repair Hair Mask</h2>
-<p class="type">mascarilla capilar sin aclarado</p>  <p><strong>Lo que gusta</strong> Se nota desde el primer uso: el pelo se ve menos frágil, con más cuerpo y más suave y manejable. Además rinde mucho, porque basta con poca cantidad.</p>
-</article>
-
-<article class="ficha" id="d-alba-white-truffle-intensive-eye-patch">
-  <p class="brand">d&#x27;Alba</p>
-  <h2>White Truffle Intensive Eye Patch</h2>
-<p class="type">parches de contorno de ojos</p>  <p><strong>Lo que gusta</strong> Hidratan desde la primera vez y dejan el contorno suave y jugoso. La mirada se ve más luminosa y fresca, y gustan para los días de ojeras e hinchazón.</p>
-</article>
-
-<article class="ficha" id="revlon-one-step-dryer-volumiser">
-  <p class="brand">Revlon</p>
-  <h2>One-Step Dryer &amp; Volumiser</h2>
-<p class="type">cepillo secador</p>  <p><strong>Lo que gusta</strong> Seca y peina en un solo paso y da volumen, así que ahorra tiempo. Deja el pelo suave y brillante, con menos encrespamiento y acabado de peluquería, y el mango es cómodo de manejar.</p>
-</article>
-
-<article class="ficha" id="la-roche-posay-mela-b3-serum">
-  <p class="brand">La Roche-Posay</p>
-  <h2>Mela B3 Sérum</h2>
-<p class="type">sérum facial</p>  <p><strong>Lo que gusta</strong> Atenúa la apariencia de las manchas y unifica el tono. Textura ligera que se absorbe rápido y deja la piel con mejor aspecto.</p>
-</article>
-
-<article class="ficha" id="celimax-the-vita-a-retinal-shot-dual-cream">
-  <p class="brand">celimax</p>
-  <h2>The Vita-A Retinal Shot Dual Cream</h2>
-<p class="type">crema de noche con retinal</p>  <p><strong>Lo que gusta</strong> Deja la piel más tersa y cuidada desde la primera noche, y por la mañana se ve radiante. Gusta para cuidar los poros y suavizar el aspecto de las líneas de expresión.</p>
-</article>
-
-<article class="ficha" id="tosowoong-real-collagen-fit-peel-off-mask">
-  <p class="brand">Tosowoong</p>
-  <h2>Real Collagen Fit Peel-Off Mask</h2>
-<p class="type">mascarilla peel-off</p>  <p><strong>Lo que gusta</strong> Deja la piel más hidratada y luminosa, con efecto buena cara y textura agradable que se absorbe bien.</p>
-</article>
-
-<article class="ficha" id="wonderskin-lip-tint-peel-off">
-  <p class="brand">Wonderskin</p>
-  <h2>Lip Tint peel-off</h2>
-<p class="type">tinte de labios</p>  <p><strong>Lo que gusta</strong> Color natural que dura horas, se aplica fácil, se seca enseguida y deja un acabado muy favorecedor.</p>
-</article>
-
-<article class="ficha" id="dior-addict-lip-maximizer-001">
-  <p class="brand">Dior</p>
-  <h2>Addict Lip Maximizer · 001</h2>
-<p class="type">gloss de labios</p>  <p><strong>Lo que gusta</strong> Color natural que favorece, con brillo, dura mucho y huele muy bien.</p>
-</article>
-
-<article class="ficha" id="estee-lauder-double-wear-stay-in-place-makeup">
-  <p class="brand">Estée Lauder</p>
-  <h2>Double Wear Stay-In-Place Makeup</h2>
-<p class="type">base de maquillaje</p>  <p><strong>Lo que gusta</strong> De larga duración, no deja brillos y da una cobertura muy buena con acabado uniforme. Con muy poquito cubre toda la cara.</p>
-</article>
-
-<article class="ficha" id="lancome-teint-idole-ultra-wear-all-over-concealer">
-  <p class="brand">Lancôme</p>
-  <h2>Teint Idôle Ultra Wear All Over Concealer</h2>
-<p class="type">corrector y base</p>  <p><strong>Lo que gusta</strong> Cubre muchísimo sin cuartearse, se difumina sin rayas, dura y huele bien.</p>
-</article>
-
-<article class="ficha" id="laneige-sleeping-lip-mask-vanilla">
-  <p class="brand">LANEIGE</p>
-  <h2>Sleeping Lip Mask · Vanilla</h2>
-<p class="type">mascarilla de labios</p>  <p><strong>Lo que gusta</strong> Muy valorada para cuidar los labios, y merece lo que cuesta.</p>
-</article>
-
-<article class="ficha" id="missha-m-perfect-cover-bb-cream-no-23-50-ml">
-  <p class="brand">MISSHA</p>
-  <h2>M Perfect Cover BB Cream · No.23, 50 ml</h2>
-<p class="type">BB cream</p>  <p><strong>Lo que gusta</strong> Cubre bien con una capa fina y deja un acabado natural con efecto piel sana. La cobertura se trabaja a tu gusto sin sentirse pesada, y no mancha al tocarte la cara.</p>
-</article>
-
-<article class="ficha" id="nars-radiant-creamy-concealer-corrector">
-  <p class="brand">NARS</p>
-  <h2>Radiant Creamy Concealer · Corrector</h2>
-<p class="type">corrector</p>  <p><strong>Lo que gusta</strong> Textura ligera y cobertura modulable, se funde con la piel. Ilumina sin marcar y disimula ojeras e imperfecciones con un acabado natural y luminoso.</p>
-</article>
-
-<article class="ficha" id="rom-nd-volume-hack-trio-sweet-fig-kit-labial-3-en-1">
-  <p class="brand">rom&amp;nd</p>
-  <h2>Volume Hack Trio · Sweet Fig, kit labial 3 en 1</h2>
-<p class="type">kit labial</p>  <p><strong>Lo que gusta</strong> Es facilísimo de usar: deja los labios con aspecto más lleno y liso, un brillo intenso que dura horas y un color que aguanta.</p>
-</article>
-
-<article class="ficha" id="tirtir-mask-fit-red-base-de-maquillaje-soft-beige">
-  <p class="brand">TIRTIR</p>
-  <h2>Mask Fit Red · Base de maquillaje, Soft Beige</h2>
-<p class="type">base de maquillaje</p>  <p><strong>Lo que gusta</strong> Se desliza facilísimo, cunde muchísimo, da buena cobertura sin efecto pastoso y aguanta todo el día.</p>
-</article>
-
-<article class="ficha" id="too-faced-better-than-sex-mascara-mascara-de-pestanas">
-  <p class="brand">Too Faced</p>
-  <h2>Better Than Sex Mascara · Máscara de pestañas</h2>
-<p class="type">máscara de pestañas</p>  <p><strong>Lo que gusta</strong> Riza muchísimo, alarga y no deja ni un grumo. Destaca por ser de muy buena calidad.</p>
-</article>
-
-<article class="ficha" id="urban-decay-all-nighter-matte-spray-fijador-de-maquillaje">
-  <p class="brand">Urban Decay</p>
-  <h2>All Nighter Matte · Spray fijador de maquillaje</h2>
-<p class="type">spray fijador</p>  <p><strong>Lo que gusta</strong> Es ligero, fija el maquillaje todo el día y deja menos brillo durante mucho más tiempo. A quien viene de otro fijador le parece muchísimo mejor.</p>
-</article>
-
-<article class="ficha" id="clio-kill-lash-superproof-mascara-02-volume-curly-waterproof">
-  <p class="brand">CLIO</p>
-  <h2>Kill Lash Superproof Mascara · 02 Volume Curly, waterproof</h2>
-<p class="type">máscara waterproof</p>  <p><strong>Lo que gusta</strong> No se siente pesada, no hace grumos y deja las pestañas levantadas y definidas.</p>
-</article>
-
-<article class="ficha" id="benefit-roller-lash-mascara-rizadora-8-5-g">
-  <p class="brand">Benefit</p>
-  <h2>Roller Lash · Máscara rizadora, 8,5 g</h2>
-<p class="type">máscara de pestañas</p>  <p><strong>Lo que gusta</strong> Se aplica muy fácil, alarga y riza muchísimo, y no deja grumos ni apelmaza. Deja las pestañas enormes y curvadas.</p>
-</article>
-
-<article class="ficha" id="clinique-even-better-foundation-base-de-maquillaje-vanilla-mf-30-ml">
-  <p class="brand">Clinique</p>
-  <h2>Even Better Foundation · Base de maquillaje, Vanilla (MF), 30 ml</h2>
-<p class="type">base de maquillaje</p>  <p><strong>Lo que gusta</strong> Cubre muy bien las imperfecciones y deja la piel muy natural, sin efecto máscara. Es ligera, se absorbe bien y no es grasa.</p>
-</article>
-
-<article class="ficha" id="vichy-liftactiv-collagen-specialist-2-50-ml">
-  <p class="brand">Vichy</p>
-  <h2>Liftactiv Collagen Specialist · 2×50 ml</h2>
-<p class="type">crema antiedad</p>  <p><strong>Lo que gusta</strong> No es grasa y con muy poquita cantidad tienes para toda la cara.</p>
-</article>
-
-<article class="ficha" id="madara-sos-sensitive-moisturizer-50-ml">
-  <p class="brand">MÁDARA</p>
-  <h2>SOS+ Sensitive Moisturizer · 50 ml</h2>
-<p class="type">hidratante piel sensible</p>  <p><strong>Lo que gusta</strong> Hidrata y a la vez es ligera en la piel. Ideal si prefieres cosmética sin perfume, y quien la prueba repite.</p>
-</article>
-
-<article class="ficha" id="huda-beauty-original-easy-bake-polvo-fijador-suelto-20-g">
-  <p class="brand">Huda Beauty</p>
-  <h2>Original Easy Bake · Polvo fijador suelto, 20 g</h2>
-<p class="type">polvo fijador</p>  <p><strong>Lo que gusta</strong> Da un efecto iluminador bonito, disimula las imperfecciones y se funde con la piel al aplicarlo. Muchas lo ven de lo mejor en su rango.</p>
-</article>
-
-<article class="ficha" id="first-aid-beauty-kp-body-scrub-10-aha-57-g">
-  <p class="brand">First Aid Beauty</p>
-  <h2>KP Body Scrub 10% AHA · 57 g</h2>
-<p class="type">exfoliante corporal</p>  <p><strong>Lo que gusta</strong> Da buen resultado: la piel queda suave y se nota mucho en la textura.</p>
-</article>
-
-<article class="ficha" id="real-techniques-blends-set-10-brochas-con-neceser">
-  <p class="brand">Real Techniques</p>
-  <h2>Blends Set · 10 brochas con neceser</h2>
-<p class="type">set de brochas</p>  <p><strong>Lo que gusta</strong> Un set muy completo: cerdas muy suaves, se lavan con facilidad y no pierden pelo. Muy buena relación calidad-precio.</p>
-</article>
-
-<article class="ficha" id="fenty-beauty-stunna-lipstick-labial">
-  <p class="brand">Fenty Beauty</p>
-  <h2>Stunna Lipstick · Labial</h2>
-<p class="type">labios larga duración</p>  <p><strong>Lo que gusta</strong> Un color espectacular que dura horas y horas, y se aplica muy bien con su aplicador.</p>
-</article>
-
-<article class="ficha" id="dearklairs-rich-moisturizing-soothing-cream-80-ml">
-  <p class="brand">DearKlairs</p>
-  <h2>Rich Moisturizing Soothing Cream · 80 ml</h2>
-<p class="type">hidratante barrera</p>  <p><strong>Lo que gusta</strong> Como hidratante y para cuidar la barrera de la piel es una maravilla. Textura muy suave, sin sensación grasa, y va bien en piel sensible.</p>
-</article>
-
-<article class="ficha" id="biodance-pore-perfecting-collagen-peptide-cream-50-ml">
-  <p class="brand">BIODANCE</p>
-  <h2>Pore Perfecting Collagen Peptide Cream · 50 ml</h2>
-<p class="type">crema facial</p>  <p><strong>Lo que gusta</strong> Se nota desde la primera aplicación: hidrata mucho, se absorbe muy bien y deja un glow precioso. Perfecta como último paso de la rutina.</p>
-</article>
-
-<article class="ficha" id="medicube-triple-collagen-cream-4-0-50-ml">
-  <p class="brand">medicube</p>
-  <h2>Triple Collagen Cream 4.0 · 50 ml</h2>
-<p class="type">crema hidratante</p>  <p><strong>Lo que gusta</strong> Hidrata muy bien, tiene una textura cremosa agradable y deja la piel con aspecto más luminoso. Quien la usa, repite.</p>
-</article>
-
-<article class="ficha" id="erborian-cc-eye-contorno-con-centella-spf20-10-ml">
-  <p class="brand">Erborian</p>
-  <h2>CC Eye · Contorno con centella SPF20, 10 ml</h2>
-<p class="type">contorno de ojos con color</p>  <p><strong>Lo que gusta</strong> Se adapta al tono de tu piel, da color a la zona de la ojera y aguanta todo el día.</p>
-</article>
-
-<article class="ficha" id="kerastase-resistance-therapiste-serum-30-ml-2-15-ml">
-  <p class="brand">Kérastase</p>
-  <h2>Résistance Thérapiste · Serum 30 ml (2×15 ml)</h2>
-<p class="type">puntas dañadas</p>  <p><strong>Lo que gusta</strong> Deja una sensación bonita en el pelo: queda más suave, con mejor textura, y huele estupendamente.</p>
-</article>
-
-<article class="ficha" id="belif-aqua-bomb-cream-daily-moisturizer-50-ml">
-  <p class="brand">belif</p>
-  <h2>Aqua Bomb Cream Daily Moisturizer · 50 ml</h2>
-<p class="type">hidratante gel-crema</p>  <p><strong>Lo que gusta</strong> Hidrata muchísimo. Su textura tipo gel se funde en la piel, y gustan mucho el olor y la sensación que deja.</p>
-</article>
-
-<article class="ficha" id="skin1004-madagascar-centella-hyalu-cica-water-fit-sun-serum-set-2-piezas">
-  <p class="brand">SKIN1004</p>
-  <h2>Madagascar Centella Hyalu-Cica Water-Fit Sun Serum · Set 2 piezas</h2>
-<p class="type">protector solar ligero</p>  <p><strong>Lo que gusta</strong> Se absorbe bien, la textura es suave y ligera, sin sensación grasa, y deja un acabado luminoso y natural. Buen precio.</p>
-</article>
-
-<article class="ficha" id="cosrx-advanced-snail-96-mucin-power-essence-100-ml">
-  <p class="brand">COSRX</p>
-  <h2>Advanced Snail 96 Mucin Power Essence · 100 ml</h2>
-<p class="type">esencia caracol</p>  <p><strong>Lo que gusta</strong> Hidrata y deja la piel suave y lisa, con un brillo natural. La textura es muy agradable y mucha gente la vuelve a comprar.</p>
-</article>
-
-<article class="ficha" id="kerastase-chroma-absolu-chroma-thermique-serum-150-ml">
-  <p class="brand">Kérastase</p>
-  <h2>Chroma Absolu Chroma Thermique · Serum 150 ml</h2>
-<p class="type">anti-frizz térmico</p>  <p><strong>Lo que gusta</strong> Se nota la diferencia en el pelo con tendencia al encrespado y huele espectacular.</p>
-</article>
-
-<article class="ficha" id="beauty-of-joseon-light-on-centella-vita-c-serum-29-8-ml">
-  <p class="brand">Beauty of Joseon</p>
-  <h2>Light On Centella + Vita C Serum · 29,8 ml</h2>
-<p class="type">centella + vita C</p>  <p><strong>Lo que gusta</strong> Agradable de usar y suave con la piel, deja un glow muy bonito. Mejor de lo esperado por su precio: lo volverían a comprar.</p>
-</article>
-
-<article class="ficha" id="kerastase-specifique-potentialiste-serum-90-ml">
-  <p class="brand">Kérastase</p>
-  <h2>Spécifique Potentialiste · Serum 90 ml</h2>
-<p class="type">cuero cabelludo</p>  <p><strong>Lo que gusta</strong> Quien lo usa está contenta con cómo le deja el pelo y el cuero cabelludo, y destaca que huele bien.</p>
-</article>
-
-<article class="ficha" id="medicube-pdrn-pink-peptide-serum-facial-30-ml">
-  <p class="brand">medicube</p>
-  <h2>PDRN Pink Peptide · Sérum facial, 30 ml</h2>
-  <p><strong>Lo que gusta</strong> Textura ligera que se absorbe rápido sin dejar residuo. La piel se ve más jugosa y luminosa, y con muy poca cantidad basta.</p>
-</article>
-
-<article class="ficha" id="chuancheng-dyson-boquilla-alisadora-dorada-airwrap-hs01-hs05-hs08">
-  <p class="brand">Chuancheng · Dyson</p>
-  <h2>Boquilla alisadora dorada Airwrap HS01/HS05/HS08</h2>
-<p class="type">accesorio</p>  <p><strong>Lo que gusta</strong> Encaja perfecto en el Airwrap HS01, HS05 y HS08, y hay quien dice que funciona igual que la original.</p>
-</article>
-
-<article class="ficha" id="cerave-blemish-control-gel-limpiador-236-ml">
-  <p class="brand">CeraVe</p>
-  <h2>Blemish Control · Gel limpiador, 236 ml</h2>
-  <p><strong>Lo que gusta</strong> Deja la piel limpia, hidratada y con un tacto más suave. Muy buenos resultados y buena relación calidad-precio.</p>
-</article>
-
-<article class="ficha" id="medicube-zero-pore-pad-2-0-70-discos-con-aha-y-bha">
-  <p class="brand">medicube</p>
-  <h2>Zero Pore Pad 2.0 · 70 discos con AHA y BHA</h2>
-  <p><strong>Lo que gusta</strong> La piel queda más suave, limpia y refinada. La cara texturizada exfolia con suavidad, los discos vienen bien empapados y cunden, y trae pinzas para cogerlos sin tocar el resto.</p>
-</article>
-
-<article class="ficha" id="kerastase-genesis-serum-anti-chute-fortifiant-90-ml">
-  <p class="brand">Kérastase</p>
-  <h2>Genesis · Sérum Anti-Chute Fortifiant, 90 ml</h2>
-  <p><strong>Lo que gusta</strong> Quien lo usa lo recomienda: destaca su olor súper agradable, su textura y la sensación de pelo más fuerte.</p>
-</article>
-
-<article class="ficha" id="elifexir-minucell-crema-reafirmante-200-ml">
-  <p class="brand">Elifexir</p>
-  <h2>Minucell · Crema reafirmante, 200 ml</h2>
-  <p><strong>Lo que gusta</strong> Huele muy bien, se absorbe enseguida y deja la piel suave y más firme al tacto. Gran tamaño y buena relación calidad-precio.</p>
-</article>
-
-<article class="ficha" id="revlon-professional-uniqone-all-in-one-spray-sin-aclarado-150-ml">
-  <p class="brand">Revlon Professional</p>
-  <h2>UniqOne All in One · Spray sin aclarado, 150 ml</h2>
-  <p><strong>Lo que gusta</strong> Tiene un olor muy agradable, deja el pelo súper suave y desenreda bastante bien, así que el peinado es más fácil.</p>
-</article>
-
-<article class="ficha" id="real-techniques-everyday-essentials-kit-de-5-piezas">
-  <p class="brand">Real Techniques</p>
-  <h2>Everyday Essentials · Kit de 5 piezas</h2>
-  <p><strong>Lo que gusta</strong> Brochas de muy buena calidad, con pelo suave y una dureza equilibrada: se trabaja muy bien con ellas y dan buen resultado.</p>
-</article>
-
-<article class="ficha" id="biodance-bio-collagen-real-deep-mask-mascarilla-de-noche-4-uds">
-  <p class="brand">BIODANCE</p>
-  <h2>Bio-Collagen Real Deep Mask · Mascarilla de noche, 4 uds</h2>
-  <p><strong>Lo que gusta</strong> Súper hidratante: deja la piel hidratada y con muchísimo glow.</p>
-</article>
-
-<article class="ficha" id="the-ordinary-glycolic-acid-7-tonico-exfoliante-240-ml">
-  <p class="brand">The Ordinary</p>
-  <h2>Glycolic Acid 7% · Tónico exfoliante, 240 ml</h2>
-  <p><strong>Lo que gusta</strong> Buenos resultados por muy poco dinero: la piel queda mucho más lisa y suave, y el rostro con un brillo bonito.</p>
-</article>
-
-<article class="ficha" id="maybelline-new-york-instant-anti-age-borrador-corrector-de-ojeras-tono-01">
-  <p class="brand">Maybelline New York</p>
-  <h2>Instant Anti-Age Borrador · Corrector de ojeras, tono 01</h2>
-  <p><strong>Lo que gusta</strong> Cubre muy bien las ojeras, es fácil de usar y merece muchísimo la pena por lo que cuesta.</p>
-</article>
+<p class="sub">Cosmética que me gusta, contada por lo bueno: lo que destacan quienes ya la usan.</p>
+<div class="cta-row">
+<a class="btn ig" href="https://www.instagram.com/hoymegusto/" target="_blank" rel="noopener">Instagram @hoymegusto</a>
+<a class="btn ghost" href="#catalogo">Ver el catálogo</a>
+</div>
+</header>
+<div class="toolbar">
+<input type="search" id="q" placeholder="Buscar producto o marca…" aria-label="Buscar">
+<button class="chip on" data-cat="Todo">Todo</button><button class="chip" data-cat="Accesorios">Accesorios</button><button class="chip" data-cat="Cuerpo">Cuerpo</button><button class="chip" data-cat="Labios">Labios</button><button class="chip" data-cat="Maquillaje">Maquillaje</button><button class="chip" data-cat="Pelo">Pelo</button><button class="chip" data-cat="Rostro">Rostro</button><button class="chip" data-cat="Sol">Sol</button>
+</div>
+<main>
+<h2 class="sec">Lo último</h2>
+<p class="sec-sub">Los productos de los reels más recientes.</p>
+<div class="grid">
+<article class="card featured" id="nyx-buttermelt-blush" data-cat="Maquillaje">
+  <div class="media"><span class="badge">Nuevo</span><img src="https://m.media-amazon.com/images/I/815gbym8IcL._AC_SL1500_.jpg" alt="NYX Buttermelt Blush" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">NYX Professional Makeup <span class="cat">Maquillaje</span></p>
+    <h3>NYX Buttermelt Blush</h3>
+<p class="hook">¿Un colorete que pigmenta y se difumina fácil?</p>    <p><strong>Lo que gusta:</strong> pigmenta muchísimo; se difumina bien; acabado aterciopelado</p>
+<p class="use"><strong>Cómo se usa:</strong> poquísima cantidad en el pómulo y difuminar.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un colorete que pigmenta y se difumina fácil?<br><br>Buttermelt Blush de NYX. Lo que más se repite: pigmenta muchísimo, se difumina bien y deja un acabado aterciopelado.<br><br>Cómo lo uso: poquísima cantidad en el pómulo y difuminar.<br><br>¿Lo llevas suave o te gusta más marcado?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0CZ5VPJ81" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card featured" id="centellian24-madeca-crema-time-reverse" data-cat="Rostro">
+  <div class="media"><span class="badge">Nuevo</span><img src="https://m.media-amazon.com/images/I/51wc571hYuL._AC_SL1500_.jpg" alt="CENTELLIAN 24 Madeca Crema Time Reverse (50 ml)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Centellian24 <span class="cat">Rostro</span></p>
+    <h3>CENTELLIAN 24 Madeca Crema Time Reverse (50 ml)</h3>
+<p class="hook">¿Una crema que hidrata sin dejar sensación grasa?</p>    <p><strong>Lo que gusta:</strong> hidrata; piel suave y confortable; se absorbe bien; no deja sensación grasa</p>
+<p class="use"><strong>Cómo se usa:</strong> una cantidad mínima en el rostro, extendida hasta que se absorbe.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Una crema que hidrata sin dejar sensación grasa?<br><br>Madeca Time Reverse de Centellian24. Lo que más se repite: hidrata, deja la piel suave y confortable, se absorbe bien y no deja sensación grasa.<br><br>Cómo la uso: una cantidad mínima en el rostro, extendida hasta que se absorbe.<br><br>¿La usas por la mañana, por la noche o las dos?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0DFY92NDB" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+</div>
+<h2 class="sec" id="catalogo">Catálogo</h2>
+<p class="sec-sub">Cada ficha recoge lo que más se repite en las reseñas verificadas. El botón te lleva a Amazon para comprarlo.</p>
+<div class="grid">
+<article class="card" id="illiyoon-ceramida-ato-crema-200ml" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/61hAWsxPtRL._AC_SL1500_.jpg" alt="ILLIYOON Ceramide Ato Concentrate Cream (200 ml)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">ILLIYOON <span class="cat">Rostro</span></p>
+    <h3>ILLIYOON Ceramide Ato Concentrate Cream (200 ml)</h3>
+<p class="hook">¿Una crema que hidrata durante horas y se absorbe bien?</p>    <p><strong>Lo que gusta:</strong> hidrata durante horas; se absorbe bien; textura rica que no queda pesada</p>
+<p class="use"><strong>Cómo se usa:</strong> una cantidad mínima en el rostro, extendida hasta que se absorbe.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Una crema que hidrata durante horas y se absorbe bien?<br><br>Ceramide Ato de ILLIYOON. Lo que más se repite: hidrata durante horas, se absorbe bien y deja la piel cómoda.<br><br>Cómo la uso: una cantidad mínima en el rostro, extendida hasta que se absorbe.<br><br>¿La pondrías por la mañana, por la noche o las dos?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B077RTL1HJ" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="maybelline-the-nudes-palette" data-cat="Maquillaje">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/51ZffLg4RoL._AC_SL1500_.jpg" alt="Maybelline The Nudes (paleta de 12 sombras)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Maybelline New York <span class="cat">Maquillaje</span></p>
+    <h3>Maybelline The Nudes (paleta de 12 sombras)</h3>
+<p class="hook">¿Una paleta de nudes que pigmenta de verdad?</p>    <p><strong>Lo que gusta:</strong> pigmenta muy bien; nudes básicos que se usan mucho; los colores duran</p>
+<p class="use"><strong>Cómo se usa:</strong> muy poca sombra nude en el párpado, difuminada.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Una paleta de nudes que pigmenta de verdad?<br><br>The Nudes de Maybelline. Lo que más se repite: pigmenta muy bien, trae nudes que se usan mucho y los colores duran.<br><br>Cómo la uso: muy poca sombra en el párpado, difuminada.<br><br>¿Cuál de los 12 nudes sería tu básico?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B00V33E824" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="purito-mighty-bamboo-panthenol-cream-100ml" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/51EGx3qKTeL._AC_SL1500_.jpg" alt="PURITO Mighty Bamboo Panthenol Cream (100 ml)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">PURITO <span class="cat">Rostro</span></p>
+    <h3>PURITO Mighty Bamboo Panthenol Cream (100 ml)</h3>
+<p class="hook">¿Una crema ligera que hidrata sin pesar?</p>    <p><strong>Lo que gusta:</strong> ligera, se absorbe rápido e hidrata sin pesar</p>
+<p class="use"><strong>Cómo se usa:</strong> una cantidad mínima en el rostro, extendida hasta que se absorbe.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Una crema ligera que hidrata sin pesar?<br><br>Mighty Bamboo Panthenol Cream de PURITO. Lo que más se repite: es ligera, se absorbe rápido e hidrata sin pesar.<br><br>Cómo la uso: una cantidad mínima en el rostro, extendida hasta que se absorbe.<br><br>¿La usarías por la mañana, por la noche o las dos?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0D4Y6MNTF" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="round-lab-1025-dokdo-toner-500ml" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/51u19b3b-LL._AC_SL1500_.jpg" alt="ROUND LAB 1025 Dokdo Toner (500 ml)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">ROUND LAB <span class="cat">Rostro</span></p>
+    <h3>ROUND LAB 1025 Dokdo Toner (500 ml)</h3>
+<p class="hook">¿Un tónico fresco que deja la piel suave?</p>    <p><strong>Lo que gusta:</strong> refresca y deja la piel suave; no reseca; ligero y sin aroma que enmascare</p>
+<p class="use"><strong>Cómo se usa:</strong> unas gotas en las palmas y palmaditas después de limpiar.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un tónico fresco que deja la piel suave?<br><br>Dokdo Toner de ROUND LAB. Lo que más se repite: refresca, deja la piel suave y no reseca.<br><br>Cómo lo uso: unas gotas en las palmas y palmaditas después de limpiar.<br><br>¿Lo pondrías por la mañana, por la noche o las dos?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B08FM1DL19" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="remington-keratin-protect-plancha" data-cat="Pelo">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/71DD81CxMLL._AC_SL1500_.jpg" alt="Remington Keratin Protect (plancha)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Remington <span class="cat">Pelo</span></p>
+    <h3>Remington Keratin Protect (plancha)</h3>
+<p class="hook">¿Una plancha que alisa en pocas pasadas?</p>    <p><strong>Lo que gusta:</strong> alisa en pocas pasadas; ligera; no maltrata el pelo</p>
+<p class="use"><strong>Cómo se usa:</strong> un mechón cada vez, pocas pasadas de raíces a puntas.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Una plancha que alisa en pocas pasadas?<br><br>Keratin Protect de Remington. Lo que más se repite: alisa en pocas pasadas, es ligera y no maltrata el pelo.<br><br>Cómo la uso: un mechón cada vez, pocas pasadas de raíces a puntas.<br><br>¿Tú eres más de alisar o de marcar una onda?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B073ZG6J9N" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
 
+<article class="card" id="cecotec-bamba-ionicare-5200-aura-black" data-cat="Pelo">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/51pcFKaEI7L._AC_SL1000_.jpg" alt="Cecotec Secador de Pelo Iónico Bamba IoniCare 5200 Aura Black" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Cecotec <span class="cat">Pelo</span></p>
+    <h3>Cecotec Secador de Pelo Iónico Bamba IoniCare 5200 Aura Black</h3>
+<p class="hook">¿Un secador que deja el pelo suave y con menos encrespamiento?</p>    <p><strong>Lo que gusta:</strong> potente; deja el pelo suave y con menos encrespamiento; trae concentrador y difusor</p>
+<p class="use"><strong>Cómo se usa:</strong> enchufado a la pared (cable de 1,8 m); concentrador para un acabado más liso o difusor para volumen/rizos.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un secador que deja el pelo suave y con menos encrespamiento?<br><br>Bamba IoniCare 5200 Aura Black de Cecotec. Lo que más se repite: es potente y deja el pelo suave, con menos encrespamiento gracias al efecto iónico. Trae concentrador y difusor.<br><br>Cómo lo uso: enchufado a la pared, con el concentrador para alisar o el difusor si quiero más volumen.<br><br>¿Lo usas con el concentrador o con el difusor?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B07ZRR8LJF" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="fanola-nutri-care-mascarilla-3x-1500ml" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/51GBogU6XSL._AC_SL1500_.jpg" alt="Fanola Nutri Care mascarilla reestructurante (pack 3 × 1500 ml)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Fanola <span class="cat">Rostro</span></p>
+    <h3>Fanola Nutri Care mascarilla reestructurante (pack 3 × 1500 ml)</h3>
+<p class="hook">¿Una mascarilla que deja el pelo sedoso y con brillo?</p>    <p><strong>Lo que gusta:</strong> pelo sedoso y brillante; suave y fácil de desenredar; no apelmaza; olor agradable</p>
+<p class="use"><strong>Cómo se usa:</strong> después del champú, secar el exceso de agua, extender de raíces a puntas, dejar 5 minutos y aclarar.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Una mascarilla que deja el pelo sedoso y con brillo?<br><br>Nutri Care de Fanola. Lo que más se repite: deja el pelo sedoso, brillante y suave; desenreda bien y no lo apelmaza. El olor es agradable.<br><br>Cómo la uso: después del champú, retiro el exceso de agua, la extiendo de raíces a puntas, dejo cinco minutos y aclaro.<br><br>¿La dejas cinco minutos o un poco más?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B07QJBLDS4" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="kiko-unmissable-makeup-set" data-cat="Labios">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/61bvWUMEkEL._AC_SL1500_.jpg" alt="KIKO Milano Unmissable Makeup Set (máscara Maxi Mod waterproof, delineador Definition waterproof y labial líquido Lasting Matte Veil)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">KIKO Milano <span class="cat">Labios</span></p>
+    <h3>KIKO Milano Unmissable Makeup Set (máscara Maxi Mod waterproof, delineador Definition waterproof y labial líquido Lasting Matte Veil)</h3>
+<p class="hook">¿Un kit con máscara waterproof y labial mate?</p>    <p><strong>Lo que gusta:</strong> de calidad; encanta como detalle. El kit incluye máscara, delineador y labial mate (ficha del producto)</p>
+<p class="use"><strong>Cómo se usa:</strong> máscara de raíz a puntas; delineador con el pincel del envase; labial mate en una pasada.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un kit con máscara waterproof y labial mate?<br><br>Unmissable Makeup Set de KIKO Milano: máscara Maxi Mod waterproof, delineador Definition waterproof y labial líquido Lasting Matte Veil. En las reseñas se repite que es de calidad y encanta como detalle.<br><br>Cómo lo uso: la máscara de raíz a puntas, el delineador con el pincel fino y el labial mate en una pasada.<br><br>¿Tú eres más de máscara, delineador o labial?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0FBX93L32" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="paulas-choice-2-bha-exfoliante-liquido" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/51tQILtxZoL._SL1200_.jpg" alt="Paula&#x27;s Choice 2 % BHA Exfoliante Líquido" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Paula&#x27;s Choice <span class="cat">Rostro</span></p>
+    <h3>Paula&#x27;s Choice 2 % BHA Exfoliante Líquido</h3>
+<p class="hook">¿Un exfoliante que afina la apariencia de los poros?</p>    <p><strong>Lo que gusta:</strong> afina la apariencia de los poros; deja la piel con aspecto más refinado y terso</p>
+<p class="use"><strong>Cómo se usa:</strong> verter un poco en un algodón y aplicar suavemente sobre el rostro; no aclarar. Empezar cada dos días.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un exfoliante que afina la apariencia de los poros?<br><br>El 2% BHA de Paula&#x27;s Choice. Lo que más se repite: deja la piel con aspecto más refinado y terso, y se nota en la apariencia de los poros.<br><br>Cómo lo uso: un poco en un algodón, por el rostro, sin aclarar. Empiezo cada dos días.<br><br>¿Lo aplicas con algodón o con las manos?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0BS11JXLR" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="snp-prep-peptaronic-toner-320ml" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/71Pxz6R13-L._AC_SL1500_.jpg" alt="SNP Prep Peptaronic Toner (320 ml)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">SNP <span class="cat">Rostro</span></p>
+    <h3>SNP Prep Peptaronic Toner (320 ml)</h3>
+<p class="hook">¿Un tónico que hidrata y deja la piel jugosa?</p>    <p><strong>Lo que gusta:</strong> hidrata; deja la piel jugosa; encaja después de limpiar y antes del sérum</p>
+<p class="use"><strong>Cómo se usa:</strong> después de la limpieza, aplicar con las manos o un algodón y dar suaves palmaditas en la piel.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un tónico que hidrata y deja la piel jugosa?<br><br>Prep Peptaronic Toner de SNP. Lo que más se repite: hidrata y deja la piel jugosa; se usa después de la limpieza y antes del sérum.<br><br>Cómo lo uso: un poco en las manos o en un algodón, con suaves palmaditas sobre el rostro.<br><br>¿Lo aplicas con las manos o con un algodón?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0FD9CXWQ8" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="haruharu-wonder-black-rice-probiotics-barrier-essence-30ml" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/41hHDE9QmeL._AC_SL1000_.jpg" alt="haruharu wonder Black Rice Probiotics Barrier Essence (30 ml)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">haruharu wonder <span class="cat">Rostro</span></p>
+    <h3>haruharu wonder Black Rice Probiotics Barrier Essence (30 ml)</h3>
+<p class="hook">¿Una esencia que deja la piel suave e hidratada?</p>    <p><strong>Lo que gusta:</strong> piel nutrida, suave e hidratada/luminosa; textura lechosa agradable</p>
+<p class="use"><strong>Cómo se usa:</strong> después de limpiar, unas gotas en las palmas y palmaditas en cara y cuello (evitar el contorno de ojos).</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Una esencia que deja la piel suave e hidratada?<br><br>Black Rice Probiotics Barrier Essence de haruharu wonder. Lo que más se repite: deja la piel nutrida, suave e hidratada; la textura es lechosa y se absorbe bien.<br><br>Cómo la uso: unas gotas en las palmas y palmaditas sobre el rostro, después de limpiar.<br><br>¿Esencia por la mañana, por la noche o las dos?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0DK3CVS5G" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="kerastase-elixir-ultime-huile-originale (la ficha web se crea al publicar; si cambia, corregir caption y primer comentario)" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/41wUGMF-LJL._AC_SL1500_.jpg" alt="Kérastase Elixir Ultime L&#x27;Huile Originale Aceite para todo tipo de Cabello" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Kérastase <span class="cat">Rostro</span></p>
+    <h3>Kérastase Elixir Ultime L&#x27;Huile Originale Aceite para todo tipo de Cabello</h3>
+<p class="hook">¿Pelo suave y con brillo con unas gotas?</p>    <p><strong>Lo que gusta:</strong> deja el pelo suave, brillante y sedoso; con poca cantidad (unas gotas) se nota el acabado.</p>
+<p class="use"><strong>Cómo se usa:</strong> una o dos gotas de medios a puntas, con el pelo seco.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Pelo suave y con brillo con unas gotas?<br><br>Elixir Ultime L&#x27;Huile Originale de Kérastase. Lo que más se repite: deja el pelo suave, brillante y sedoso; con poca cantidad (unas gotas) se nota el acabado.<br><br>Cómo lo uso: una o dos gotas de medios a puntas, con el pelo seco.<br><br>¿Tú eres de aceite en seco o con el pelo húmedo?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0CY3GR4FS" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+<a class="btn ghost" href="https://www.instagram.com/reel/DfknJYyAdmh/" target="_blank" rel="noopener">Ver el reel</a>    </div>
+  </div>
+</article>
+
+<article class="card" id="nuxe-super-serum-10" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/81fEEjrYXgL._AC_SL1500_.jpg" alt="Nuxe SUPER SERUM 10 30 ml" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Nuxe <span class="cat">Rostro</span></p>
+    <h3>Nuxe SUPER SERUM 10 30 ml</h3>
+<p class="hook">¿Un sérum para sumar hidratación a tu rutina?</p>    <p><strong>Lo que gusta:</strong> encaja en la rutina diaria y deja la piel muy bien junto a la crema hidratante.</p>
+<p class="use"><strong>Cómo se usa:</strong> unas gotas a toquecitos, antes de la crema.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un sérum para sumar hidratación a tu rutina?<br><br>Super Serum 10 de Nuxe. Lo que más se repite: encaja en la rutina diaria y deja la piel muy bien junto a la crema hidratante.<br><br>Cómo lo uso: unas gotas a toquecitos, antes de la crema.<br><br>¿Tú pones el sérum por la mañana, por la noche o las dos?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B08DD6QMDY" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+<a class="btn ghost" href="https://www.instagram.com/reel/Dfpwu0HlyDK/" target="_blank" rel="noopener">Ver el reel</a>    </div>
+  </div>
+</article>
+
+<article class="card" id="skin1004-madagascar-centella-juego-viaje" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/81ZIWBosabL._AC_SL1500_.jpg" alt="SKIN1004 Madagascar Centella - Juego de viaje" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">SKIN1004 <span class="cat">Rostro</span></p>
+    <h3>SKIN1004 Madagascar Centella - Juego de viaje</h3>
+<p class="hook">¿Tu rutina coreana cabe en el neceser?</p>    <p><strong>Lo que gusta:</strong> limpia con suavidad e hidrata; práctico para probar la rutina o llevar de viaje.</p>
+<p class="use"><strong>Cómo se usa:</strong> los pasos del kit en formato mini, directo al neceser.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Tu rutina coreana cabe en el neceser?<br><br>Juego de viaje Madagascar Centella de SKIN1004. Lo que más se repite: limpia con suavidad e hidrata; práctico para probar la rutina o llevar de viaje.<br><br>Cómo lo uso: los pasos del kit en formato mini, directo al neceser.<br><br>¿Cuál de los pasos del kit te quedarías?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B09S6JKB52" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+<a class="btn ghost" href="https://www.instagram.com/reel/DfsVbQ_DEDe/" target="_blank" rel="noopener">Ver el reel</a>    </div>
+  </div>
+</article>
+
+<article class="card" id="sunmay-voga-plancha-inalambrica-2en1 (la ficha web se crea al publicar; si cambia, corregir caption y primer comentario)" data-cat="Pelo">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/61yCe96FNLL._AC_SL1500_.jpg" alt="SUNMAY Voga Plancha Pelo Inalámbrica 2 en 1 (alisar y rizador), USB 5000 mAh" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">SUNMAY <span class="cat">Pelo</span></p>
+    <h3>SUNMAY Voga Plancha Pelo Inalámbrica 2 en 1 (alisar y rizador), USB 5000 mAh</h3>
+<p class="hook">¿Alisar o hacer ondas sin enchufe?</p>    <p><strong>Lo que gusta:</strong> alisa u ondas sin cable, es mini y práctica para retocar fuera de casa.</p>
+<p class="use"><strong>Cómo se usa:</strong> sin enchufe, por mechones, para alisar o para una onda suelta.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Alisar o hacer ondas sin enchufe?<br><br>Plancha inalámbrica Voga de SUNMAY. Lo que más se repite: alisa u ondas sin cable, es mini y práctica para retocar fuera de casa.<br><br>Cómo la uso: sin enchufe, por mechones, para alisar o para una onda suelta.<br><br>¿La usarías para el flequillo o para el peinado completo?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0BXPJ69QS" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="yepoda-the-calm-balm" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/61gekAG6MoL._AC_SL1500_.jpg" alt="Yepoda The Calm Balm, Desmaquillante Suave y Bálsamo Limpiador Profundo, 80 g" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Yepoda <span class="cat">Rostro</span></p>
+    <h3>Yepoda The Calm Balm, Desmaquillante Suave y Bálsamo Limpiador Profundo, 80 g</h3>
+<p class="hook">¿Un bálsamo suave para desmaquillarte?</p>    <p><strong>Lo que gusta:</strong> es muy suave y limpia en profundidad; deja la piel bien, también en piel sensible.</p>
+<p class="use"><strong>Cómo se usa:</strong> masaje en seco y luego un poco de agua.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un bálsamo suave para desmaquillarte?<br><br>The Calm Balm de Yepoda. Lo que más se repite: es muy suave y limpia en profundidad; deja la piel bien, también en piel sensible.<br><br>Cómo lo uso: masaje en seco y luego un poco de agua.<br><br>¿Tú eres de bálsamo o de agua micelar?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B08RC5J1TT" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+<a class="btn ghost" href="https://www.instagram.com/reel/DfnL4c9gQ7d/" target="_blank" rel="noopener">Ver el reel</a>    </div>
+  </div>
+</article>
+
+<article class="card" id="celimax-vita-a-retinal-shot-tightening-booster (la ficha web se crea al publicar; si cambia, corregir caption y primer comentario)" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/51zdLqgadJL._AC_SL1500_.jpg" alt="celimax The Vita A Retinal Shot Tightening Booster, 15 ml" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">celimax <span class="cat">Rostro</span></p>
+    <h3>celimax The Vita A Retinal Shot Tightening Booster, 15 ml</h3>
+<p class="hook">¿Un booster de noche con textura ligera?</p>    <p><strong>Lo que gusta:</strong> textura ligera y se nota mejora en la piel con uso correcto.</p>
+<p class="use"><strong>Cómo se usa:</strong> unas gotas por la noche; si es tu primer retinal, cada dos noches al principio.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un booster de noche con textura ligera?<br><br>Vita A Retinal Shot Tightening Booster de celimax. Lo que más se repite: textura ligera y se nota mejora en la piel con uso correcto.<br><br>Cómo lo uso: unas gotas por la noche; si es tu primer retinal, cada dos noches al principio.<br><br>¿Booster de noche sí o aún no te atreves?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0DK4Y2YP3" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="aestura-atobarrier365-crema" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/61LwBIkkFgL._AC_SL1500_.jpg" alt="AESTURA ATOBARRIER365 Crema con ceramidas 80 ml" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">AESTURA <span class="cat">Rostro</span></p>
+    <h3>AESTURA ATOBARRIER365 Crema con ceramidas 80 ml</h3>
+<p class="hook">¿Una crema que hidrata durante horas?</p>    <p><strong>Lo que gusta:</strong> deja la piel hidratada y con aspecto calmado durante muchas horas, la textura es ligera y suave, y se absorbe y se extiende con facilidad.</p>
+<p class="use"><strong>Cómo se usa:</strong> un puntito pequeño, repartido a toquecitos.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Una crema que hidrata durante horas?<br><br>Atobarrier365 Crema de AESTURA. Lo que más se repite: deja la piel hidratada y con aspecto calmado durante muchas horas, la textura es ligera y suave, y se absorbe y se extiende con facilidad.<br><br>Cómo la uso: un puntito pequeño, repartido a toquecitos.<br><br>¿Tú eres de crema por la mañana, por la noche o las dos?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B09YDCCJBJ" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+<a class="btn ghost" href="https://www.instagram.com/reel/DfgwII4CCe_/" target="_blank" rel="noopener">Ver el reel</a>    </div>
+  </div>
+</article>
+
+<article class="card" id="banila-co-clean-it-zero-original" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/610U7p3PR2L._AC_SL1500_.jpg" alt="BANILA CO Clean It Zero Original bálsamo limpiador 180 ml" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">BANILA CO <span class="cat">Rostro</span></p>
+    <h3>BANILA CO Clean It Zero Original bálsamo limpiador 180 ml</h3>
+<p class="hook">¿Un bálsamo que se lleva todo el maquillaje?</p>    <p><strong>Lo que gusta:</strong> se lleva el maquillaje y los restos de todo el día, es suave con la piel y deja la cara muy suave.</p>
+<p class="use"><strong>Cómo se usa:</strong> una pizca con la espátula, masaje en seco, un poco de agua y aclarar.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un bálsamo que se lleva todo el maquillaje?<br><br>Clean It Zero Original de BANILA CO. Lo que más se repite: se lleva el maquillaje y los restos de todo el día, es suave con la piel y deja la cara muy suave.<br><br>Cómo lo uso: una pizca con la espátula, masaje en seco, un poco de agua y aclarar.<br><br>¿Tú eres de bálsamo o de agua micelar?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0CW7G49NV" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+<a class="btn ghost" href="https://www.instagram.com/reel/DfaUuCeFK87/" target="_blank" rel="noopener">Ver el reel</a>    </div>
+  </div>
+</article>
+
+<article class="card" id="babyliss-smooth-finish-1200 (la ficha web se crea al publicar; si cambia, corregir caption y primer comentario)" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/71dqRF5naxL._AC_SL1500_.jpg" alt="BaByliss Smooth Finish 1200 cepillo de aire caliente 4 en 1 (AS122E)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">BaByliss <span class="cat">Rostro</span></p>
+    <h3>BaByliss Smooth Finish 1200 cepillo de aire caliente 4 en 1 (AS122E)</h3>
+<p class="hook">¿Secar y peinar con un solo cepillo?</p>    <p><strong>Lo que gusta:</strong> es súper fácil de manejar, rápido y lo recomiendan muchísimo para secar y peinar en casa.</p>
+<p class="use"><strong>Cómo se usa:</strong> por mechones, sobre el pelo húmedo, de la raíz a las puntas.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Secar y peinar con un solo cepillo?<br><br>Smooth Finish 1200 de BaByliss. Lo que más se repite: es súper fácil de manejar, rápido y lo recomiendan muchísimo para secar y peinar en casa.<br><br>Cómo lo uso: por mechones, sobre el pelo húmedo, de la raíz a las puntas.<br><br>¿Tú eres de secador y cepillo o de todo en uno?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0DDCHNPBR" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="benefit-hoola-matte-bronzer (la ficha web se crea al publicar; si cambia, corregir caption y primer comentario)" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/618ScLtE1wL._AC_SL1500_.jpg" alt="Benefit Hoola Matte Bronzer (polvos bronceadores mate)" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Benefit <span class="cat">Rostro</span></p>
+    <h3>Benefit Hoola Matte Bronzer (polvos bronceadores mate)</h3>
+<p class="hook">¿Un bronceador que no deja manchas naranjas?</p>    <p><strong>Lo que gusta:</strong> un color muy bonito y natural, mate y sin parecerse a los tonos anaranjados; se difumina bien y dura en la cara.</p>
+<p class="use"><strong>Cómo se usa:</strong> una capa ligera en pómulos, frente y mentón.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un bronceador que no deja manchas naranjas?<br><br>Hoola Matte Bronzer de Benefit. Lo que más se repite: un color muy bonito y natural, mate y sin parecerse a los tonos anaranjados; se difumina bien y dura en la cara.<br><br>Cómo lo uso: una capa ligera en pómulos, frente y mentón.<br><br>¿Tú eres de bronceador todo el año o solo en verano?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B0BM5HX7DN" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="moroccanoil-tratamiento-aceite-capilar (ficha web creada 09/11, commit ec052ee2bcd8834f6aaa65048f98f10c889d3a12)" data-cat="Pelo">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/51xqHxCmuLL._AC_SL1500_.jpg" alt="Moroccanoil Tratamiento de Aceite Capilar" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Moroccanoil <span class="cat">Pelo</span></p>
+    <h3>Moroccanoil Tratamiento de Aceite Capilar</h3>
+<p class="hook">¿Pelo suave y sin encrespar con unas gotas?</p>    <p><strong>Lo que gusta:</strong> deja el pelo muy suave y sedoso, sin encrespamiento, con brillo y fácil de desenredar. Y huele genial.</p>
+<p class="use"><strong>Cómo se usa:</strong> unas gotas en el pelo secado con toalla, de medios a puntas.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Pelo suave y sin encrespar con unas gotas?<br><br>Tratamiento de Moroccanoil. Lo que más se repite: deja el pelo muy suave y sedoso, sin encrespamiento, con brillo y fácil de desenredar. Y huele genial.<br><br>Cómo lo uso: unas gotas en el pelo secado con toalla, de medios a puntas.<br><br>¿Tú eres de aceite en el pelo o te da respeto?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B001AO0WCG" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+<a class="btn ghost" href="https://www.instagram.com/reel/DfiGQuwow2N/" target="_blank" rel="noopener">Ver el reel</a>    </div>
+  </div>
+</article>
+
+<article class="card" id="olaplex-no5-acondicionador (la ficha web se crea al publicar; si cambia, corregir caption y primer comentario)" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/61oQraiFIBL._AC_SL1500_.jpg" alt="Olaplex No. 5 Acondicionador Bond Maintenance 250 ml" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Olaplex <span class="cat">Rostro</span></p>
+    <h3>Olaplex No. 5 Acondicionador Bond Maintenance 250 ml</h3>
+<p class="hook">¿Un acondicionador que repara el pelo por dentro?</p>    <p><strong>Lo que gusta:</strong> deja el pelo súper suave al tacto, nutrido y con brillo, y muchas lo llaman el mejor acondicionador que han probado.</p>
+<p class="use"><strong>Cómo se usa:</strong> muy poca cantidad de medios a puntas, con el pelo recién lavado.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un acondicionador que repara el pelo por dentro?<br><br>Acondicionador Nº5 de Olaplex. Lo que más se repite: deja el pelo súper suave al tacto, nutrido y con brillo, y muchas lo llaman el mejor acondicionador que han probado.<br><br>Cómo lo uso: muy poca cantidad de medios a puntas, con el pelo recién lavado.<br><br>¿Tú eres de acondicionador siempre o solo cuando te acuerdas?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B07D37SBHF" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="salerm-21-silk-protein (la ficha web se crea al publicar; si cambia, corregir caption y primer comentario)" data-cat="Rostro">
+  <div class="media"><img src="https://m.media-amazon.com/images/I/51oPIju77QL._AC_SL1500_.jpg" alt="Salerm 21 Silk Protein acondicionador sin aclarado 250 ml" loading="lazy" referrerpolicy="no-referrer"></div>
+  <div class="body">
+    <p class="brand">Salerm Cosmetics <span class="cat">Rostro</span></p>
+    <h3>Salerm 21 Silk Protein acondicionador sin aclarado 250 ml</h3>
+<p class="hook">¿Un acondicionador de peluquería sin aclarado?</p>    <p><strong>Lo que gusta:</strong> deja el pelo muy suave y muy bien nutrido, con brillo, y tiene un olor agradable.</p>
+<p class="use"><strong>Cómo se usa:</strong> muy poquito en la palma, solo en puntas y sin aclarar.</p><details class="cap"><summary>Caption de Instagram</summary><p>¿Un acondicionador de peluquería sin aclarado?<br><br>Salerm 21 Silk Protein. Lo que más se repite: deja el pelo muy suave y muy bien nutrido, con brillo, y tiene un olor agradable.<br><br>Cómo lo uso: muy poquito en la palma, solo en puntas y sin aclarar.<br><br>¿Tú lo pondrías en pelo húmedo o en seco?</p></details>    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/dp/B00152C4TM" target="_blank" rel="noopener sponsored">Comprar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="anua-heartleaf-77-soothing-toner" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>A</span></div></div>
+  <div class="body">
+    <p class="brand">Anua <span class="cat">Rostro</span></p>
+    <h3>Heartleaf 77% Soothing Toner</h3>
+<p class="type">tónico facial · 250 ml</p>    <p><strong>Lo que gusta:</strong> Hidrata, la textura es muy ligera y deja la piel con sensación de calma. Con un 77 % de extracto de hoja de corazón y pH 5,5, la marca lo indica para piel sensible y mixta. Va después de limpiar y antes del sérum, a toquecitos o con algodón.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Anua+Heartleaf+77%25+Soothing+Toner" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="beauty-of-joseon-dynasty-cream" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>B</span></div></div>
+  <div class="body">
+    <p class="brand">Beauty of Joseon <span class="cat">Rostro</span></p>
+    <h3>Dynasty Cream</h3>
+<p class="type">crema hidratante facial · 100 ml</p>    <p><strong>Lo que gusta:</strong> Deja la piel hidratada y la textura es ligera y agradable. Lleva 2 % de niacinamida y 2 % de escualano, sin fragancia, y la marca la formula para todo tipo de piel, sobre todo normal y seca. Va después del sérum, muy poca cantidad a toquecitos en cara y cuello, mañana y noche.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Beauty+of+Joseon+Dynasty+Cream" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="beauty-of-joseon-light-on-centella-vita-c-serum-29-8-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>B</span></div></div>
+  <div class="body">
+    <p class="brand">Beauty of Joseon <span class="cat">Rostro</span></p>
+    <h3>Light On Centella + Vita C Serum · 29,8 ml</h3>
+<p class="type">centella + vita C</p>    <p><strong>Lo que gusta:</strong> Agradable de usar y suave con la piel, deja un glow muy bonito. Mejor de lo esperado por su precio: lo volverían a comprar.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Beauty+of+Joseon+Light+On+Centella+%2B+Vita+C+Serum+%C2%B7+29%2C8+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="beauty-of-joseon-relief-sun-rice-probiotics-spf50-2-x-50-ml" data-cat="Sol">
+  <div class="media"><div class="ph" aria-hidden="true"><span>B</span></div></div>
+  <div class="body">
+    <p class="brand">Beauty of Joseon <span class="cat">Sol</span></p>
+    <h3>Relief Sun Rice + Probiotics SPF50+ · 2 x 50 ml</h3>
+<p class="type">protector solar facial</p>    <p><strong>Lo que gusta:</strong> Textura fluida y muy ligera que se absorbe rápido, sin residuo blanco y con la piel luminosa sin engrasar. Hace también de hidratante, no lleva perfume y el maquillaje se funde muy bien encima.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Beauty+of+Joseon+Relief+Sun+Rice+%2B+Probiotics+SPF50%2B+%C2%B7+2+x+50+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="belif-aqua-bomb-cream-daily-moisturizer-50-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>B</span></div></div>
+  <div class="body">
+    <p class="brand">belif <span class="cat">Rostro</span></p>
+    <h3>Aqua Bomb Cream Daily Moisturizer · 50 ml</h3>
+<p class="type">hidratante gel-crema</p>    <p><strong>Lo que gusta:</strong> Hidrata muchísimo. Su textura tipo gel se funde en la piel, y gustan mucho el olor y la sensación que deja.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=belif+Aqua+Bomb+Cream+Daily+Moisturizer+%C2%B7+50+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="benefit-roller-lash-mascara-rizadora-8-5-g" data-cat="Pelo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>B</span></div></div>
+  <div class="body">
+    <p class="brand">Benefit <span class="cat">Pelo</span></p>
+    <h3>Roller Lash · Máscara rizadora, 8,5 g</h3>
+<p class="type">máscara de pestañas</p>    <p><strong>Lo que gusta:</strong> Se aplica muy fácil, alarga y riza muchísimo, y no deja grumos ni apelmaza. Deja las pestañas enormes y curvadas.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Benefit+Roller+Lash+%C2%B7+M%C3%A1scara+rizadora%2C+8%2C5+g" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="biodance-bio-collagen-real-deep-mask-mascarilla-de-noche-4-uds" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>B</span></div></div>
+  <div class="body">
+    <p class="brand">BIODANCE <span class="cat">Rostro</span></p>
+    <h3>Bio-Collagen Real Deep Mask · Mascarilla de noche, 4 uds</h3>
+    <p><strong>Lo que gusta:</strong> Súper hidratante: deja la piel hidratada y con muchísimo glow.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=BIODANCE+Bio-Collagen+Real+Deep+Mask+%C2%B7+Mascarilla+de+noche%2C+4+uds" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="biodance-parches-de-ojos-con-peptidos-de-colageno" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>B</span></div></div>
+  <div class="body">
+    <p class="brand">BIODANCE <span class="cat">Rostro</span></p>
+    <h3>Parches de Ojos con Péptidos de Colágeno</h3>
+<p class="type">parches de gel para el contorno de ojos · 60 uds</p>    <p><strong>Lo que gusta:</strong> Se adhieren muy bien a la piel y no se caen, dejan una hidratación increíble en la ojera y la textura es muy suave. Se coloca un parche de gel en el contorno de cada ojo.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=BIODANCE+Parches+de+Ojos+con+P%C3%A9ptidos+de+Col%C3%A1geno" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="biodance-pore-perfecting-collagen-peptide-cream-50-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>B</span></div></div>
+  <div class="body">
+    <p class="brand">BIODANCE <span class="cat">Rostro</span></p>
+    <h3>Pore Perfecting Collagen Peptide Cream · 50 ml</h3>
+<p class="type">crema facial</p>    <p><strong>Lo que gusta:</strong> Se nota desde la primera aplicación: hidrata mucho, se absorbe muy bien y deja un glow precioso. Perfecta como último paso de la rutina.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=BIODANCE+Pore+Perfecting+Collagen+Peptide+Cream+%C2%B7+50+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="celimax-the-vita-a-retinal-shot-dual-cream" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>C</span></div></div>
+  <div class="body">
+    <p class="brand">celimax <span class="cat">Rostro</span></p>
+    <h3>The Vita-A Retinal Shot Dual Cream</h3>
+<p class="type">crema de noche con retinal</p>    <p><strong>Lo que gusta:</strong> Deja la piel más tersa y cuidada desde la primera noche, y por la mañana se ve radiante. Gusta para cuidar los poros y suavizar el aspecto de las líneas de expresión.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=celimax+The+Vita-A+Retinal+Shot+Dual+Cream" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="cerave-blemish-control-gel-limpiador-236-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>C</span></div></div>
+  <div class="body">
+    <p class="brand">CeraVe <span class="cat">Rostro</span></p>
+    <h3>Blemish Control · Gel limpiador, 236 ml</h3>
+    <p><strong>Lo que gusta:</strong> Deja la piel limpia, hidratada y con un tacto más suave. Muy buenos resultados y buena relación calidad-precio.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=CeraVe+Blemish+Control+%C2%B7+Gel+limpiador%2C+236+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="chuancheng-dyson-boquilla-alisadora-dorada-airwrap-hs01-hs05-hs08" data-cat="Accesorios">
+  <div class="media"><div class="ph" aria-hidden="true"><span>C</span></div></div>
+  <div class="body">
+    <p class="brand">Chuancheng · Dyson <span class="cat">Accesorios</span></p>
+    <h3>Boquilla alisadora dorada Airwrap HS01/HS05/HS08</h3>
+<p class="type">accesorio</p>    <p><strong>Lo que gusta:</strong> Encaja perfecto en el Airwrap HS01, HS05 y HS08, y hay quien dice que funciona igual que la original.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Chuancheng+%C2%B7+Dyson+Boquilla+alisadora+dorada+Airwrap+HS01%2FHS05%2FHS08" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="clinique-almost-lipstick-black-honey" data-cat="Labios">
+  <div class="media"><div class="ph" aria-hidden="true"><span>C</span></div></div>
+  <div class="body">
+    <p class="brand">Clinique <span class="cat">Labios</span></p>
+    <h3>Almost Lipstick Black Honey</h3>
+<p class="type">lápiz labial Almost · Black Honey</p>    <p><strong>Lo que gusta:</strong> Con una sola capa queda muy natural, como tu color de labios uno o dos tonos más, y deja los labios hidratados. Se aplica directo sobre los labios, una capa fina.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Clinique+Almost+Lipstick+Black+Honey" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="clinique-even-better-foundation-base-de-maquillaje-vanilla-mf-30-ml" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>C</span></div></div>
+  <div class="body">
+    <p class="brand">Clinique <span class="cat">Maquillaje</span></p>
+    <h3>Even Better Foundation · Base de maquillaje, Vanilla (MF), 30 ml</h3>
+<p class="type">base de maquillaje</p>    <p><strong>Lo que gusta:</strong> Cubre muy bien las imperfecciones y deja la piel muy natural, sin efecto máscara. Es ligera, se absorbe bien y no es grasa.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Clinique+Even+Better+Foundation+%C2%B7+Base+de+maquillaje%2C+Vanilla+%28MF%29%2C+30+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="clio-kill-lash-superproof-mascara-02-volume-curly-waterproof" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>C</span></div></div>
+  <div class="body">
+    <p class="brand">CLIO <span class="cat">Maquillaje</span></p>
+    <h3>Kill Lash Superproof Mascara · 02 Volume Curly, waterproof</h3>
+<p class="type">máscara waterproof</p>    <p><strong>Lo que gusta:</strong> No se siente pesada, no hace grumos y deja las pestañas levantadas y definidas.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=CLIO+Kill+Lash+Superproof+Mascara+%C2%B7+02+Volume+Curly%2C+waterproof" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="cosrx-advanced-snail-96-mucin-power-essence-100-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>C</span></div></div>
+  <div class="body">
+    <p class="brand">COSRX <span class="cat">Rostro</span></p>
+    <h3>Advanced Snail 96 Mucin Power Essence · 100 ml</h3>
+<p class="type">esencia caracol</p>    <p><strong>Lo que gusta:</strong> Hidrata y deja la piel suave y lisa, con un brillo natural. La textura es muy agradable y mucha gente la vuelve a comprar.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=COSRX+Advanced+Snail+96+Mucin+Power+Essence+%C2%B7+100+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="d-alba-white-truffle-intensive-eye-patch" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>D</span></div></div>
+  <div class="body">
+    <p class="brand">d&#x27;Alba <span class="cat">Rostro</span></p>
+    <h3>White Truffle Intensive Eye Patch</h3>
+<p class="type">parches de contorno de ojos</p>    <p><strong>Lo que gusta:</strong> Hidratan desde la primera vez y dejan el contorno suave y jugoso. La mirada se ve más luminosa y fresca, y gustan para los días de ojeras e hinchazón.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=d%27Alba+White+Truffle+Intensive+Eye+Patch" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="dearklairs-rich-moisturizing-soothing-cream-80-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>D</span></div></div>
+  <div class="body">
+    <p class="brand">DearKlairs <span class="cat">Rostro</span></p>
+    <h3>Rich Moisturizing Soothing Cream · 80 ml</h3>
+<p class="type">hidratante barrera</p>    <p><strong>Lo que gusta:</strong> Como hidratante y para cuidar la barrera de la piel es una maravilla. Textura muy suave, sin sensación grasa, y va bien en piel sensible.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=DearKlairs+Rich+Moisturizing+Soothing+Cream+%C2%B7+80+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="dior-addict-lip-maximizer-001" data-cat="Labios">
+  <div class="media"><div class="ph" aria-hidden="true"><span>D</span></div></div>
+  <div class="body">
+    <p class="brand">Dior <span class="cat">Labios</span></p>
+    <h3>Addict Lip Maximizer · 001</h3>
+<p class="type">gloss de labios</p>    <p><strong>Lo que gusta:</strong> Color natural que favorece, con brillo, dura mucho y huele muy bien.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Dior+Addict+Lip+Maximizer+%C2%B7+001" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="elifexir-minucell-crema-reafirmante-200-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>E</span></div></div>
+  <div class="body">
+    <p class="brand">Elifexir <span class="cat">Rostro</span></p>
+    <h3>Minucell · Crema reafirmante, 200 ml</h3>
+    <p><strong>Lo que gusta:</strong> Huele muy bien, se absorbe enseguida y deja la piel suave y más firme al tacto. Gran tamaño y buena relación calidad-precio.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Elifexir+Minucell+%C2%B7+Crema+reafirmante%2C+200+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="erborian-cc-eye-contorno-con-centella-spf20-10-ml" data-cat="Sol">
+  <div class="media"><div class="ph" aria-hidden="true"><span>E</span></div></div>
+  <div class="body">
+    <p class="brand">Erborian <span class="cat">Sol</span></p>
+    <h3>CC Eye · Contorno con centella SPF20, 10 ml</h3>
+<p class="type">contorno de ojos con color</p>    <p><strong>Lo que gusta:</strong> Se adapta al tono de tu piel, da color a la zona de la ojera y aguanta todo el día.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Erborian+CC+Eye+%C2%B7+Contorno+con+centella+SPF20%2C+10+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="estee-lauder-double-wear-stay-in-place-makeup" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>E</span></div></div>
+  <div class="body">
+    <p class="brand">Estée Lauder <span class="cat">Maquillaje</span></p>
+    <h3>Double Wear Stay-In-Place Makeup</h3>
+<p class="type">base de maquillaje</p>    <p><strong>Lo que gusta:</strong> De larga duración, no deja brillos y da una cobertura muy buena con acabado uniforme. Con muy poquito cubre toda la cara.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Est%C3%A9e+Lauder+Double+Wear+Stay-In-Place+Makeup" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="fenty-beauty-stunna-lipstick-labial" data-cat="Labios">
+  <div class="media"><div class="ph" aria-hidden="true"><span>F</span></div></div>
+  <div class="body">
+    <p class="brand">Fenty Beauty <span class="cat">Labios</span></p>
+    <h3>Stunna Lipstick · Labial</h3>
+<p class="type">labios larga duración</p>    <p><strong>Lo que gusta:</strong> Un color espectacular que dura horas y horas, y se aplica muy bien con su aplicador.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Fenty+Beauty+Stunna+Lipstick+%C2%B7+Labial" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="first-aid-beauty-kp-body-scrub-10-aha-57-g" data-cat="Cuerpo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>F</span></div></div>
+  <div class="body">
+    <p class="brand">First Aid Beauty <span class="cat">Cuerpo</span></p>
+    <h3>KP Body Scrub 10% AHA · 57 g</h3>
+<p class="type">exfoliante corporal</p>    <p><strong>Lo que gusta:</strong> Da buen resultado: la piel queda suave y se nota mucho en la textura.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=First+Aid+Beauty+KP+Body+Scrub+10%25+AHA+%C2%B7+57+g" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="freshly-hair-growth-density-treatment" data-cat="Pelo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>F</span></div></div>
+  <div class="body">
+    <p class="brand">Freshly <span class="cat">Pelo</span></p>
+    <h3>Hair Growth &amp; Density Treatment</h3>
+<p class="type">sérum capilar de noche</p>    <p><strong>Lo que gusta:</strong> Fórmula ligera que da sensación de más densidad sin engrasar la raíz. Se aplica por la noche y por la mañana no se nota: el pelo queda suelto y suave.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Freshly+Hair+Growth+%26+Density+Treatment" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="huda-beauty-original-easy-bake-polvo-fijador-suelto-20-g" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>H</span></div></div>
+  <div class="body">
+    <p class="brand">Huda Beauty <span class="cat">Maquillaje</span></p>
+    <h3>Original Easy Bake · Polvo fijador suelto, 20 g</h3>
+<p class="type">polvo fijador</p>    <p><strong>Lo que gusta:</strong> Da un efecto iluminador bonito, disimula las imperfecciones y se funde con la piel al aplicarlo. Muchas lo ven de lo mejor en su rango.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Huda+Beauty+Original+Easy+Bake+%C2%B7+Polvo+fijador+suelto%2C+20+g" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="isdin-fusion-water-magic-repair-spf-50" data-cat="Sol">
+  <div class="media"><div class="ph" aria-hidden="true"><span>I</span></div></div>
+  <div class="body">
+    <p class="brand">ISDIN <span class="cat">Sol</span></p>
+    <h3>Fusion Water Magic Repair SPF 50</h3>
+<p class="type">protector solar facial</p>    <p><strong>Lo que gusta:</strong> Textura ultraligera que se absorbe en segundos y no deja residuo graso. El acabado mate sedoso va genial antes del maquillaje, y es cómodo incluso cerca de los ojos.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=ISDIN+Fusion+Water+Magic+Repair+SPF+50" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="k18-leave-in-molecular-repair-hair-mask" data-cat="Pelo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>K</span></div></div>
+  <div class="body">
+    <p class="brand">K18 <span class="cat">Pelo</span></p>
+    <h3>Leave-In Molecular Repair Hair Mask</h3>
+<p class="type">mascarilla capilar sin aclarado</p>    <p><strong>Lo que gusta:</strong> Se nota desde el primer uso: el pelo se ve menos frágil, con más cuerpo y más suave y manejable. Además rinde mucho, porque basta con poca cantidad.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=K18+Leave-In+Molecular+Repair+Hair+Mask" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="karseell-maca-care-system-mascarilla" data-cat="Pelo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>K</span></div></div>
+  <div class="body">
+    <p class="brand">Karseell <span class="cat">Pelo</span></p>
+    <h3>Maca Care System Mascarilla</h3>
+<p class="type">mascarilla capilar</p>    <p><strong>Lo que gusta:</strong> El pelo queda más suave y con brillo desde el primer aclarado, con menos encrespado y las puntas más selladas. Se desenreda mejor.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Karseell+Maca+Care+System+Mascarilla" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="kerastase-chroma-absolu-chroma-thermique-serum-150-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>K</span></div></div>
+  <div class="body">
+    <p class="brand">Kérastase <span class="cat">Rostro</span></p>
+    <h3>Chroma Absolu Chroma Thermique · Serum 150 ml</h3>
+<p class="type">anti-frizz térmico</p>    <p><strong>Lo que gusta:</strong> Se nota la diferencia en el pelo con tendencia al encrespado y huele espectacular.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=K%C3%A9rastase+Chroma+Absolu+Chroma+Thermique+%C2%B7+Serum+150+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="kerastase-elixir-ultime-huile-originale" data-cat="Pelo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>K</span></div></div>
+  <div class="body">
+    <p class="brand">Kérastase <span class="cat">Pelo</span></p>
+    <h3>Elixir Ultime Huile Originale</h3>
+<p class="type">aceite capilar</p>    <p><strong>Lo que gusta:</strong> Deja el pelo suave, brillante y sedoso; con poca cantidad se nota el acabado. Una o dos gotas de medios a puntas, con el pelo seco.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=K%C3%A9rastase+Elixir+Ultime+Huile+Originale" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="kerastase-genesis-serum-anti-chute-fortifiant-90-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>K</span></div></div>
+  <div class="body">
+    <p class="brand">Kérastase <span class="cat">Rostro</span></p>
+    <h3>Genesis · Sérum Anti-Chute Fortifiant, 90 ml</h3>
+    <p><strong>Lo que gusta:</strong> Quien lo usa lo recomienda: destaca su olor súper agradable, su textura y la sensación de pelo más fuerte.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=K%C3%A9rastase+Genesis+%C2%B7+S%C3%A9rum+Anti-Chute+Fortifiant%2C+90+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="kerastase-resistance-therapiste-serum-30-ml-2-15-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>K</span></div></div>
+  <div class="body">
+    <p class="brand">Kérastase <span class="cat">Rostro</span></p>
+    <h3>Résistance Thérapiste · Serum 30 ml (2×15 ml)</h3>
+<p class="type">puntas dañadas</p>    <p><strong>Lo que gusta:</strong> Deja una sensación bonita en el pelo: queda más suave, con mejor textura, y huele estupendamente.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=K%C3%A9rastase+R%C3%A9sistance+Th%C3%A9rapiste+%C2%B7+Serum+30+ml+%282%C3%9715+ml%29" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="kerastase-specifique-potentialiste-serum-90-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>K</span></div></div>
+  <div class="body">
+    <p class="brand">Kérastase <span class="cat">Rostro</span></p>
+    <h3>Spécifique Potentialiste · Serum 90 ml</h3>
+<p class="type">cuero cabelludo</p>    <p><strong>Lo que gusta:</strong> Quien lo usa está contenta con cómo le deja el pelo y el cuero cabelludo, y destaca que huele bien.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=K%C3%A9rastase+Sp%C3%A9cifique+Potentialiste+%C2%B7+Serum+90+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="l-oreal-paris-accord-parfait-serum-con-color" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>L</span></div></div>
+  <div class="body">
+    <p class="brand">L&#x27;Oréal Paris <span class="cat">Rostro</span></p>
+    <h3>Accord Parfait Sérum con Color</h3>
+<p class="type">sérum con color · 30 ml</p>    <p><strong>Lo que gusta:</strong> Textura ligera, color muy natural y un acabado aterciopelado muy bonito: la piel queda preciosa. Lleva ácido hialurónico. Unas gotas con la pipeta del centro de la cara hacia fuera y se difumina con el dedo, un pincel o una esponja; solo o como base de maquillaje.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=L%27Or%C3%A9al+Paris+Accord+Parfait+S%C3%A9rum+con+Color" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="la-roche-posay-mela-b3-serum" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>L</span></div></div>
+  <div class="body">
+    <p class="brand">La Roche-Posay <span class="cat">Rostro</span></p>
+    <h3>Mela B3 Sérum</h3>
+<p class="type">sérum facial</p>    <p><strong>Lo que gusta:</strong> Atenúa la apariencia de las manchas y unifica el tono. Textura ligera que se absorbe rápido y deja la piel con mejor aspecto.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=La+Roche-Posay+Mela+B3+S%C3%A9rum" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="lancome-teint-idole-ultra-wear-all-over-concealer" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>L</span></div></div>
+  <div class="body">
+    <p class="brand">Lancôme <span class="cat">Maquillaje</span></p>
+    <h3>Teint Idôle Ultra Wear All Over Concealer</h3>
+<p class="type">corrector y base</p>    <p><strong>Lo que gusta:</strong> Cubre muchísimo sin cuartearse, se difumina sin rayas, dura y huele bien.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Lanc%C3%B4me+Teint+Id%C3%B4le+Ultra+Wear+All+Over+Concealer" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="laneige-sleeping-lip-mask-vanilla" data-cat="Labios">
+  <div class="media"><div class="ph" aria-hidden="true"><span>L</span></div></div>
+  <div class="body">
+    <p class="brand">LANEIGE <span class="cat">Labios</span></p>
+    <h3>Sleeping Lip Mask · Vanilla</h3>
+<p class="type">mascarilla de labios</p>    <p><strong>Lo que gusta:</strong> Muy valorada para cuidar los labios, y merece lo que cuesta.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=LANEIGE+Sleeping+Lip+Mask+%C2%B7+Vanilla" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="martiderm-the-originals-proteos-hydra-plus-sp" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>M</span></div></div>
+  <div class="body">
+    <p class="brand">MartiDerm <span class="cat">Rostro</span></p>
+    <h3>The Originals Proteos Hydra Plus SP</h3>
+<p class="type">ampollas faciales</p>    <p><strong>Lo que gusta:</strong> La piel se ve más hidratada y luminosa, con efecto buena cara y sin sensación grasa. Media ampolla cada vez, después de limpiar y antes de la crema.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=MartiDerm+The+Originals+Proteos+Hydra+Plus+SP" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="maybelline-new-york-instant-anti-age-borrador-corrector-de-ojeras-tono-01" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>M</span></div></div>
+  <div class="body">
+    <p class="brand">Maybelline New York <span class="cat">Maquillaje</span></p>
+    <h3>Instant Anti-Age Borrador · Corrector de ojeras, tono 01</h3>
+    <p><strong>Lo que gusta:</strong> Cubre muy bien las ojeras, es fácil de usar y merece muchísimo la pena por lo que cuesta.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Maybelline+New+York+Instant+Anti-Age+Borrador+%C2%B7+Corrector+de+ojeras%2C+tono+01" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="medicube-capsule-cream-pdrn" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>M</span></div></div>
+  <div class="body">
+    <p class="brand">medicube <span class="cat">Rostro</span></p>
+    <h3>Capsule Cream PDRN</h3>
+<p class="type">crema facial en gel con cápsulas</p>    <p><strong>Lo que gusta:</strong> Hidrata muchísimo, deja la cara súper iluminada y huele bien. El gel lleva cápsulas rosas con PDRN, fragmentos de ADN de salmón que la cosmética coreana usa por su efecto hidratante. Se revienta la cápsula, se mezcla con el gel entre los dedos y se aplica a toquecitos, a diario.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=medicube+Capsule+Cream+PDRN" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="medicube-pdrn-pink-peptide-serum-facial-30-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>M</span></div></div>
+  <div class="body">
+    <p class="brand">medicube <span class="cat">Rostro</span></p>
+    <h3>PDRN Pink Peptide · Sérum facial, 30 ml</h3>
+    <p><strong>Lo que gusta:</strong> Textura ligera que se absorbe rápido sin dejar residuo. La piel se ve más jugosa y luminosa, y con muy poca cantidad basta.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=medicube+PDRN+Pink+Peptide+%C2%B7+S%C3%A9rum+facial%2C+30+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="medicube-triple-collagen-cream-4-0-50-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>M</span></div></div>
+  <div class="body">
+    <p class="brand">medicube <span class="cat">Rostro</span></p>
+    <h3>Triple Collagen Cream 4.0 · 50 ml</h3>
+<p class="type">crema hidratante</p>    <p><strong>Lo que gusta:</strong> Hidrata muy bien, tiene una textura cremosa agradable y deja la piel con aspecto más luminoso. Quien la usa, repite.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=medicube+Triple+Collagen+Cream+4.0+%C2%B7+50+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="medicube-zero-pore-pad-2-0-70-discos-con-aha-y-bha" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>M</span></div></div>
+  <div class="body">
+    <p class="brand">medicube <span class="cat">Rostro</span></p>
+    <h3>Zero Pore Pad 2.0 · 70 discos con AHA y BHA</h3>
+    <p><strong>Lo que gusta:</strong> La piel queda más suave, limpia y refinada. La cara texturizada exfolia con suavidad, los discos vienen bien empapados y cunden, y trae pinzas para cogerlos sin tocar el resto.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=medicube+Zero+Pore+Pad+2.0+%C2%B7+70+discos+con+AHA+y+BHA" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="missha-m-perfect-cover-bb-cream-no-23-50-ml" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>M</span></div></div>
+  <div class="body">
+    <p class="brand">MISSHA <span class="cat">Maquillaje</span></p>
+    <h3>M Perfect Cover BB Cream · No.23, 50 ml</h3>
+<p class="type">BB cream</p>    <p><strong>Lo que gusta:</strong> Cubre bien con una capa fina y deja un acabado natural con efecto piel sana. La cobertura se trabaja a tu gusto sin sentirse pesada, y no mancha al tocarte la cara.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=MISSHA+M+Perfect+Cover+BB+Cream+%C2%B7+No.23%2C+50+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="moroccanoil-tratamiento-aceite-capilar" data-cat="Pelo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>M</span></div></div>
+  <div class="body">
+    <p class="brand">Moroccanoil <span class="cat">Pelo</span></p>
+    <h3>Tratamiento Aceite Capilar</h3>
+<p class="type">aceite capilar</p>    <p><strong>Lo que gusta:</strong> Deja el pelo muy suave y sedoso, sin encrespamiento, con brillo y fácil de desenredar, y huele genial. Unas gotas en el pelo secado con toalla, de medios a puntas.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Moroccanoil+Tratamiento+Aceite+Capilar" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="madara-sos-sensitive-moisturizer-50-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>M</span></div></div>
+  <div class="body">
+    <p class="brand">MÁDARA <span class="cat">Rostro</span></p>
+    <h3>SOS+ Sensitive Moisturizer · 50 ml</h3>
+<p class="type">hidratante piel sensible</p>    <p><strong>Lo que gusta:</strong> Hidrata y a la vez es ligera en la piel. Ideal si prefieres cosmética sin perfume, y quien la prueba repite.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=M%C3%81DARA+SOS%2B+Sensitive+Moisturizer+%C2%B7+50+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="nars-radiant-creamy-concealer-corrector" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>N</span></div></div>
+  <div class="body">
+    <p class="brand">NARS <span class="cat">Maquillaje</span></p>
+    <h3>Radiant Creamy Concealer · Corrector</h3>
+<p class="type">corrector</p>    <p><strong>Lo que gusta:</strong> Textura ligera y cobertura modulable, se funde con la piel. Ilumina sin marcar y disimula ojeras e imperfecciones con un acabado natural y luminoso.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=NARS+Radiant+Creamy+Concealer+%C2%B7+Corrector" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="nyx-ultimate-shadow-palette-40-utopia" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>N</span></div></div>
+  <div class="body">
+    <p class="brand">NYX <span class="cat">Maquillaje</span></p>
+    <h3>Ultimate Shadow Palette 40 Utopia</h3>
+<p class="type">paleta de sombras de ojos</p>    <p><strong>Lo que gusta:</strong> 40 tonos cremosos y nada polvorientos, con mates y brillos que pigmentan bien y se difuminan genial. Los glitters son preciosos y hay variedad para cualquier look.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=NYX+Ultimate+Shadow+Palette+40+Utopia" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="plantur-39-champu-cafeina-tonico" data-cat="Pelo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>P</span></div></div>
+  <div class="body">
+    <p class="brand">Plantur 39 <span class="cat">Pelo</span></p>
+    <h3>Champú Cafeína + Tónico</h3>
+<p class="type">champú y tónico capilar</p>    <p><strong>Lo que gusta:</strong> El cabello con sensación de más fuerza y grosor, limpio y suelto, y el tónico no engrasa. El champú se deja actuar unos dos minutos antes de aclarar; el tónico va directo en la raíz, con un masaje suave y sin aclarar.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Plantur+39+Champ%C3%BA+Cafe%C3%ADna+%2B+T%C3%B3nico" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="real-techniques-blends-set-10-brochas-con-neceser" data-cat="Accesorios">
+  <div class="media"><div class="ph" aria-hidden="true"><span>R</span></div></div>
+  <div class="body">
+    <p class="brand">Real Techniques <span class="cat">Accesorios</span></p>
+    <h3>Blends Set · 10 brochas con neceser</h3>
+<p class="type">set de brochas</p>    <p><strong>Lo que gusta:</strong> Un set muy completo: cerdas muy suaves, se lavan con facilidad y no pierden pelo. Muy buena relación calidad-precio.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Real+Techniques+Blends+Set+%C2%B7+10+brochas+con+neceser" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="real-techniques-everyday-essentials-kit-de-5-piezas" data-cat="Accesorios">
+  <div class="media"><div class="ph" aria-hidden="true"><span>R</span></div></div>
+  <div class="body">
+    <p class="brand">Real Techniques <span class="cat">Accesorios</span></p>
+    <h3>Everyday Essentials · Kit de 5 piezas</h3>
+    <p><strong>Lo que gusta:</strong> Brochas de muy buena calidad, con pelo suave y una dureza equilibrada: se trabaja muy bien con ellas y dan buen resultado.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Real+Techniques+Everyday+Essentials+%C2%B7+Kit+de+5+piezas" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="redken-acidic-bonding-concentrate" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>R</span></div></div>
+  <div class="body">
+    <p class="brand">Redken <span class="cat">Rostro</span></p>
+    <h3>Acidic Bonding Concentrate</h3>
+<p class="type">tratamiento sin aclarado · 150 ml</p>    <p><strong>Lo que gusta:</strong> El pelo queda más suave, con mucho brillo, y huele de maravilla. Se aplica muy poquito en la palma, solo de medios a puntas, y no se aclara.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Redken+Acidic+Bonding+Concentrate" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="remescar-bolsas-y-ojeras" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>R</span></div></div>
+  <div class="body">
+    <p class="brand">Remescar <span class="cat">Rostro</span></p>
+    <h3>Bolsas y Ojeras</h3>
+<p class="type">contorno de ojos</p>    <p><strong>Lo que gusta:</strong> Mejora la apariencia de bolsas y ojeras en minutos y el efecto dura varias horas. Basta una cantidad minúscula con toquecitos bajo el ojo, así que rinde muchísimo.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Remescar+Bolsas+y+Ojeras" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="remington-keratin-therapy-s8593" data-cat="Pelo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>R</span></div></div>
+  <div class="body">
+    <p class="brand">Remington <span class="cat">Pelo</span></p>
+    <h3>Keratin Therapy S8593</h3>
+<p class="type">plancha de pelo</p>    <p><strong>Lo que gusta:</strong> Se calienta en segundos y tiene sensor de protección. Deja el pelo liso y brillante sin tirones, y sirve tanto para alisar como para ondular.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Remington+Keratin+Therapy+S8593" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="revlon-one-step-dryer-volumiser" data-cat="Pelo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>R</span></div></div>
+  <div class="body">
+    <p class="brand">Revlon <span class="cat">Pelo</span></p>
+    <h3>One-Step Dryer &amp; Volumiser</h3>
+<p class="type">cepillo secador</p>    <p><strong>Lo que gusta:</strong> Seca y peina en un solo paso y da volumen, así que ahorra tiempo. Deja el pelo suave y brillante, con menos encrespamiento y acabado de peluquería, y el mango es cómodo de manejar.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Revlon+One-Step+Dryer+%26+Volumiser" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="revlon-professional-uniqone-all-in-one-spray-sin-aclarado-150-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>R</span></div></div>
+  <div class="body">
+    <p class="brand">Revlon Professional <span class="cat">Rostro</span></p>
+    <h3>UniqOne All in One · Spray sin aclarado, 150 ml</h3>
+    <p><strong>Lo que gusta:</strong> Tiene un olor muy agradable, deja el pelo súper suave y desenreda bastante bien, así que el peinado es más fácil.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Revlon+Professional+UniqOne+All+in+One+%C2%B7+Spray+sin+aclarado%2C+150+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="rom-nd-volume-hack-trio-sweet-fig-kit-labial-3-en-1" data-cat="Labios">
+  <div class="media"><div class="ph" aria-hidden="true"><span>R</span></div></div>
+  <div class="body">
+    <p class="brand">rom&amp;nd <span class="cat">Labios</span></p>
+    <h3>Volume Hack Trio · Sweet Fig, kit labial 3 en 1</h3>
+<p class="type">kit labial</p>    <p><strong>Lo que gusta:</strong> Es facilísimo de usar: deja los labios con aspecto más lleno y liso, un brillo intenso que dura horas y un color que aguanta.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=rom%26nd+Volume+Hack+Trio+%C2%B7+Sweet+Fig%2C+kit+labial+3+en+1" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="skin1004-madagascar-centella-hyalu-cica-water-fit-sun-serum-set-2-piezas" data-cat="Sol">
+  <div class="media"><div class="ph" aria-hidden="true"><span>S</span></div></div>
+  <div class="body">
+    <p class="brand">SKIN1004 <span class="cat">Sol</span></p>
+    <h3>Madagascar Centella Hyalu-Cica Water-Fit Sun Serum · Set 2 piezas</h3>
+<p class="type">protector solar ligero</p>    <p><strong>Lo que gusta:</strong> Se absorbe bien, la textura es suave y ligera, sin sensación grasa, y deja un acabado luminoso y natural. Buen precio.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=SKIN1004+Madagascar+Centella+Hyalu-Cica+Water-Fit+Sun+Serum+%C2%B7+Set+2+piezas" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="the-ordinary-glycolic-acid-7-tonico-exfoliante-240-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>T</span></div></div>
+  <div class="body">
+    <p class="brand">The Ordinary <span class="cat">Rostro</span></p>
+    <h3>Glycolic Acid 7% · Tónico exfoliante, 240 ml</h3>
+    <p><strong>Lo que gusta:</strong> Buenos resultados por muy poco dinero: la piel queda mucho más lisa y suave, y el rostro con un brillo bonito.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=The+Ordinary+Glycolic+Acid+7%25+%C2%B7+T%C3%B3nico+exfoliante%2C+240+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="tirtir-mask-fit-red-base-de-maquillaje-soft-beige" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>T</span></div></div>
+  <div class="body">
+    <p class="brand">TIRTIR <span class="cat">Maquillaje</span></p>
+    <h3>Mask Fit Red · Base de maquillaje, Soft Beige</h3>
+<p class="type">base de maquillaje</p>    <p><strong>Lo que gusta:</strong> Se desliza facilísimo, cunde muchísimo, da buena cobertura sin efecto pastoso y aguanta todo el día.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=TIRTIR+Mask+Fit+Red+%C2%B7+Base+de+maquillaje%2C+Soft+Beige" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="tonymoly-wonder-ceramide-mochi-milky-toner" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>T</span></div></div>
+  <div class="body">
+    <p class="brand">TONYMOLY <span class="cat">Rostro</span></p>
+    <h3>Wonder Ceramide Mochi Milky Toner</h3>
+<p class="type">tónico lechoso con ceramidas · 500 ml</p>    <p><strong>Lo que gusta:</strong> Hidrata muy bien, la textura es suave como la leche y deja la piel con un glow muy bonito. Se ponen unas gotas en un algodón, justo después de lavarse la cara.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=TONYMOLY+Wonder+Ceramide+Mochi+Milky+Toner" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="too-faced-better-than-sex-mascara-mascara-de-pestanas" data-cat="Maquillaje">
+  <div class="media"><div class="ph" aria-hidden="true"><span>T</span></div></div>
+  <div class="body">
+    <p class="brand">Too Faced <span class="cat">Maquillaje</span></p>
+    <h3>Better Than Sex Mascara · Máscara de pestañas</h3>
+<p class="type">máscara de pestañas</p>    <p><strong>Lo que gusta:</strong> Riza muchísimo, alarga y no deja ni un grumo. Destaca por ser de muy buena calidad.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Too+Faced+Better+Than+Sex+Mascara+%C2%B7+M%C3%A1scara+de+pesta%C3%B1as" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="torriden-dive-in-hyaluronic-acid-serum" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>T</span></div></div>
+  <div class="body">
+    <p class="brand">Torriden <span class="cat">Rostro</span></p>
+    <h3>DIVE-IN Hyaluronic Acid Serum</h3>
+<p class="type">sérum facial · 50 ml</p>    <p><strong>Lo que gusta:</strong> Hidrata un montón, la textura es sedosa y se absorbe al momento, dejando la piel jugosa y con brillo natural. Va después de limpiar y del tónico, dos o tres gotas a toquecitos, y luego la crema.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Torriden+DIVE-IN+Hyaluronic+Acid+Serum" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="tosowoong-real-collagen-fit-peel-off-mask" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>T</span></div></div>
+  <div class="body">
+    <p class="brand">Tosowoong <span class="cat">Rostro</span></p>
+    <h3>Real Collagen Fit Peel-Off Mask</h3>
+<p class="type">mascarilla peel-off</p>    <p><strong>Lo que gusta:</strong> Deja la piel más hidratada y luminosa, con efecto buena cara y textura agradable que se absorbe bien.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Tosowoong+Real+Collagen+Fit+Peel-Off+Mask" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="tymo-curlpro-rizador-automatico" data-cat="Pelo">
+  <div class="media"><div class="ph" aria-hidden="true"><span>T</span></div></div>
+  <div class="body">
+    <p class="brand">TYMO <span class="cat">Pelo</span></p>
+    <h3>CURLPRO rizador automático</h3>
+<p class="type">rizador automático · 25 mm</p>    <p><strong>Lo que gusta:</strong> Es súper fácil de usar y deja unos rizos preciosos, con la melena hecha en unos 15 minutos. La onda queda bonita, es cómodo de manejar y el pelo queda con más brillo. Úsalo con protector térmico y lejos del agua.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=TYMO+CURLPRO+rizador+autom%C3%A1tico" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="urban-decay-all-nighter-matte-spray-fijador-de-maquillaje" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>U</span></div></div>
+  <div class="body">
+    <p class="brand">Urban Decay <span class="cat">Rostro</span></p>
+    <h3>All Nighter Matte · Spray fijador de maquillaje</h3>
+<p class="type">spray fijador</p>    <p><strong>Lo que gusta:</strong> Es ligero, fija el maquillaje todo el día y deja menos brillo durante mucho más tiempo. A quien viene de otro fijador le parece muchísimo mejor.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Urban+Decay+All+Nighter+Matte+%C2%B7+Spray+fijador+de+maquillaje" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="vichy-liftactiv-collagen-specialist-2-50-ml" data-cat="Rostro">
+  <div class="media"><div class="ph" aria-hidden="true"><span>V</span></div></div>
+  <div class="body">
+    <p class="brand">Vichy <span class="cat">Rostro</span></p>
+    <h3>Liftactiv Collagen Specialist · 2×50 ml</h3>
+<p class="type">crema antiedad</p>    <p><strong>Lo que gusta:</strong> No es grasa y con muy poquita cantidad tienes para toda la cara.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Vichy+Liftactiv+Collagen+Specialist+%C2%B7+2%C3%9750+ml" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+<article class="card" id="wonderskin-lip-tint-peel-off" data-cat="Labios">
+  <div class="media"><div class="ph" aria-hidden="true"><span>W</span></div></div>
+  <div class="body">
+    <p class="brand">Wonderskin <span class="cat">Labios</span></p>
+    <h3>Lip Tint peel-off</h3>
+<p class="type">tinte de labios</p>    <p><strong>Lo que gusta:</strong> Color natural que dura horas, se aplica fácil, se seca enseguida y deja un acabado muy favorecedor.</p>
+    <div class="actions">
+      <a class="btn buy" href="https://www.amazon.es/s?k=Wonderskin+Lip+Tint+peel-off" target="_blank" rel="noopener sponsored">Buscar en Amazon</a>
+    </div>
+  </div>
+</article>
+
+</div>
+<p class="empty" id="empty">Nada coincide con esa búsqueda. Prueba con otra palabra o quita el filtro.</p>
+</main>
+<footer>
+<p><strong>Hoy Me Gusto</strong> — Reseñas reales + una pega honesta. Siempre.</p>
+<p>Los botones de Amazon son enlaces de compra: si compras desde aquí, Hoy Me Gusto puede llevarse una pequeña comisión, sin que te cueste más. Los precios y la disponibilidad los marca Amazon en cada momento.</p>
+<p><a href="https://www.instagram.com/hoymegusto/" target="_blank" rel="noopener">Instagram @hoymegusto</a></p>
+</footer>
+<script>
+const q=document.getElementById('q'),chips=[...document.querySelectorAll('.chip')],cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');let cat='Todo';
+function apply(){const t=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const okCat=cat==='Todo'||c.dataset.cat===cat;const okQ=!t||c.textContent.toLowerCase().includes(t);c.style.display=(okCat&&okQ)?'':'none';if(okCat&&okQ)n++});empty.style.display=n?'none':'block'}
+q.addEventListener('input',apply);
+chips.forEach(ch=>ch.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('on'));ch.classList.add('on');cat=ch.dataset.cat;apply()}));
+</script>
 </body>
 </html>
